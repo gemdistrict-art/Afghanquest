@@ -1,0 +1,5 @@
+# Vytvoř soubor runtime.txt v rootu repa
+echo "python-3.11.0" > runtime.txt
+git add runtime.txt
+git commit -m "Fix Python version to 3.11"
+git push origin main
