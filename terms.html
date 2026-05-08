@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="cs" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Podmínky služby — Afghanquest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Vazirmatn', 'sans-serif'],
+                        serif: ['Playfair Display', 'Vazirmatn', 'serif'],
+                    },
+                    colors: {
+                        sand: { 50: '#fdfbf7', 100: '#f7f3eb', 200: '#efe5d5', 300: '#e4d0b8', 400: '#d4b48f', 500: '#c49a6c', 600: '#b88256', 700: '#996843', 800: '#7d543a', 900: '#664531' },
+                        afghan: { teal: '#2d6a4f', deep: '#1b4332', clay: '#bc4749', gold: '#d4a373', night: '#0d1b2a' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-sand-50 text-afghan-night">
+    <!-- Navigation (Simplified) -->
+    <nav class="bg-white border-b border-sand-200 py-4">
+        <div class="max-container px-6 flex justify-between items-center">
+            <a href="/" class="text-2xl font-serif font-bold text-afghan-teal">Afghanquest</a>
+            <a href="/" class="text-sm font-medium hover:text-afghan-teal transition-colors">Zpět na hlavní stránku</a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-20">
+        <h1 class="font-serif text-4xl mb-8 border-b border-sand-300 pb-4">Podmínky služby</h1>
+
+        <div class="prose prose-sand lg:prose-lg">
+            <p class="mb-6 text-lg">Vítejte na <strong>afghanquest.eu</strong>. Tyto obchodní podmínky upravují používání našich webových stránek a nákup služeb a produktů nabízených společností <strong>Coleez Commercial s.r.o.</strong></p>
+
+            <h2 class="text-2xl font-semibold mt-10 mb-4">1. Všeobecná ustanovení</h2>
+            <p class="mb-4">Používáním tohoto webu souhlasíte s těmito podmínkami v plném rozsahu. Pokud s jakoukoli částí těchto podmínek nesouhlasíte, přestaňte prosím web používat.</p>
+
+            <h2 class="text-2xl font-semibold mt-10 mb-4">2. Služby a produkty</h2>
+            <p class="mb-4">Afghanquest nabízí dva hlavní typy služeb:</p>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>Expedice a zájezdy:</strong> Organizované cesty v Afghánistánu vedené místními průvodci.</li>
+                <li><strong>Tržiště (Marketplace):</strong> Prodej autentických afghánských řemeslných výrobků přímo od tvůrců.</li>
+            </ul>
+
+            <h2 class="text-2xl font-semibold mt-10 mb-4">3. Rezervace a platby</h2>
+            <p class="mb-4">Rezervace zájezdů se stává závaznou až po potvrzení z naší strany a uhrazení příslušné zálohy nebo plné ceny. Ceny jsou uvedeny v EUR, pokud není uvedeno jinak.</p>
+
+            <h2 class="text-2xl font-semibold mt-10 mb-4">4. Storno podmínky</h2>
+            <p class="mb-4">Storno podmínky pro zájezdy jsou specifikovány individuálně u každé nabídky. Obecně platí, že zrušení cesty ze strany zákazníka může podléhat storno poplatkům pokrývajícím již vzniklé náklady.</p>
+
+            <h2 class="text-2xl font-semibold mt-10 mb-4">5. Odpovědnost</h2>
+            <p class="mb-4">Cestování v Afghánistánu s sebou nese specifická rizika. Afghanquest vynakládá veškeré úsilí na zajištění bezpečnosti, nicméně účastníci cestují na vlastní nebezpečí a jsou povinni mít sjednané odpovídající pojištění.</p>
+
+            <h2 class="text-2xl font-semibold mt-10 mb-4">6. Ochrana duševního vlastnictví</h2>
+            <p class="mb-4">Veškerý obsah na tomto webu (texty, fotografie, loga) je majetkem společnosti Coleez Commercial s.r.o. nebo našich partnerů a je chráněn autorským zákonem.</p>
+
+            <h2 class="text-2xl font-semibold mt-10 mb-4">7. Změny podmínek</h2>
+            <p class="mb-4">Vyhrazujeme si právo tyto podmínky kdykoli změnit. Nová verze podmínek vstupuje v účinnost okamžikem zveřejnění na webu.</p>
+
+            <h2 class="text-2xl font-semibold mt-10 mb-4">8. Kontaktní údaje</h2>
+            <p class="mb-4">Coleez Commercial s.r.o.<br>
+            Praha, Česká republika<br>
+            Email: contact@afghanquest.eu</p>
+
+            <p class="mt-20 text-sm text-gray-500 italic">Poslední aktualizace: 8. května 2026</p>
+        </div>
+    </main>
+
+    <footer class="bg-afghan-night text-white py-10 mt-20">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <p class="text-sm">© 2026 Afghanquest.eu — Provozováno Coleez Commercial s.r.o</p>
+        </div>
+    </footer>
+</body>
+</html>

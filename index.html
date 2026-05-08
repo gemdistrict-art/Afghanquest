@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO -->
+    <title>Afghanquest — Travel & Marketplace | Authentic Afghan Experiences</title>
+    <meta name="description" content="Curated expeditions through Afghanistan. Authentic crafts from Afghan artisans. Book tours & shop ethically with Coleez Commercial s.r.o.">
+    <meta name="keywords" content="Afghanistan travel, Afghan crafts, Bamiyan, Herat, saffron, lapis lazuli, ethical tourism, Hindu Kush, Wakhan Corridor">
+    <meta name="author" content="Coleez Commercial s.r.o">
+    <link rel="canonical" href="https://afghanquest.eu/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Afghanquest — Travel & Marketplace">
+    <meta property="og:description" content="Authentic Afghan experiences and crafts, direct from artisans.">
+    <meta property="og:url" content="https://afghanquest.eu">
+    <meta property="og:site_name" content="Afghanquest">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TravelAgency",
+      "name": "Afghanquest",
+      "url": "https://afghanquest.eu",
+      "logo": "https://afghanquest.eu/logo.png",
+      "description": "Curated expeditions and authentic Afghan crafts marketplace",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Prague",
+        "addressCountry": "CZ"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+420-776-699-918",
+        "contactType": "customer service",
+        "availableLanguage": ["English","Czech","Dari","Pashto"]
+      },
+      "sameAs": [
+        "https://wa.me/420776699918"
+      ]
+    }
+    </script>
+
+    <!-- Google Analytics (nahraďte YOUR_GA_ID) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YOUR_GA_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-YOUR_GA_ID');
+    </script>
+
+    <!-- Fonts & Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Vazirmatn', 'sans-serif'],
+                        serif: ['Playfair Display', 'Vazirmatn', 'serif'],
+                    },
+                    colors: {
+                        sand: { 50: '#fdfbf7', 100: '#f7f3eb', 200: '#efe5d5', 300: '#e4d0b8', 400: '#d4b48f', 500: '#c49a6c', 600: '#b88256', 700: '#996843', 800: '#7d543a', 900: '#664531' },
+                        afghan: { teal: '#2d6a4f', deep: '#1b4332', clay: '#bc4749', gold: '#d4a373', night: '#0d1b2a' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; transform: translateY(20px); }
+        .fade-in-delay-1 { animation-delay: 0.1s; }
+        .fade-in-delay-2 { animation-delay: 0.2s; }
+        .fade-in-delay-3 { animation-delay: 0.3s; }
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+        .hero-bg { background: linear-gradient(135deg, #0d1b2a 0%, #1b4332 50%, #2d6a4f 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .modal { display: none; }
+        .modal.active { display: flex; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed; bottom: 24px; right: 24px; z-index: 100;
+            width: 60px; height: 60px; border-radius: 50%;
+            background: #25D366; color: white; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 28px; box-shadow: 0 4px 14px rgba(37,211,102,0.4);
+            transition: all 0.3s ease; animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(37,211,102,0.6); }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+
+        /* Language Dropdown */
+        .lang-dropdown { position: relative; display: inline-block; }
+        .lang-dropdown-content {
+            display: none; position: absolute; right: 0; top: 100%;
+            background: white; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            min-width: 160px; overflow: hidden; z-index: 1000;
+        }
+        .lang-dropdown:hover .lang-dropdown-content { display: block; }
+        .lang-dropdown-content a {
+            display: block; padding: 12px 16px; color: #374151;
+            text-decoration: none; transition: background 0.2s;
+            font-size: 14px;
+        }
+        .lang-dropdown-content a:hover { background: #f3f4f6; color: #2d6a4f; }
+        .lang-dropdown-content a.active { background: #2d6a4f; color: white; }
+
+        /* RTL Support */
+        [dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+        [dir="rtl"] .space-x-2 > * + * { margin-right: 0.5rem; margin-left: 0; }
+        [dir="rtl"] .space-x-4 > * + * { margin-right: 1rem; margin-left: 0; }
+        [dir="rtl"] .space-x-6 > * + * { margin-right: 1.5rem; margin-left: 0; }
+        [dir="rtl"] .space-x-8 > * + * { margin-right: 2rem; margin-left: 0; }
+        [dir="rtl"] .ml-1 { margin-left: 0; margin-right: 0.25rem; }
+        [dir="rtl"] .ml-2 { margin-left: 0; margin-right: 0.5rem; }
+        [dir="rtl"] .ml-4 { margin-left: 0; margin-right: 1rem; }
+        [dir="rtl"] .mr-2 { margin-right: 0; margin-left: 0.5rem; }
+        [dir="rtl"] .mr-3 { margin-right: 0; margin-left: 0.75rem; }
+        [dir="rtl"] .mr-4 { margin-right: 0; margin-left: 1rem; }
+        [dir="rtl"] .text-left { text-align: right; }
+        [dir="rtl"] .text-right { text-align: left; }
+        [dir="rtl"] .lg\:text-left { text-align: right; }
+        [dir="rtl"] .lg\:text-right { text-align: left; }
+        [dir="rtl"] .lg\:order-1 { order: 2; }
+        [dir="rtl"] .lg\:order-2 { order: 1; }
+        [dir="rtl"] .md\:order-1 { order: 2; }
+        [dir="rtl"] .md\:order-2 { order: 1; }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-sand-50 antialiased">
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/420776699918" target="_blank" class="whatsapp-float" aria-label="Contact us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-sand-200 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2 cursor-pointer" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                    <div class="w-10 h-10 bg-afghan-teal rounded-lg flex items-center justify-center text-white font-serif text-xl font-bold">A</div>
+                    <span class="font-serif text-2xl font-bold text-afghan-night tracking-tight">Afghanquest</span>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#tours" class="text-gray-600 hover:text-afghan-teal font-medium transition-colors" data-i18n="nav_tours">Tours</a>
+                    <a href="#marketplace" class="text-gray-600 hover:text-afghan-teal font-medium transition-colors" data-i18n="nav_marketplace">Marketplace</a>
+                    <a href="#about" class="text-gray-600 hover:text-afghan-teal font-medium transition-colors" data-i18n="nav_about">About</a>
+                    <a href="#vendors" class="text-gray-600 hover:text-afghan-teal font-medium transition-colors" data-i18n="nav_vendors">Become a vendor</a>
+                    <a href="#invest" class="text-gray-600 hover:text-afghan-teal font-medium transition-colors" data-i18n="nav_invest">Invest</a>
+                    <a href="#contact" class="text-gray-600 hover:text-afghan-teal font-medium transition-colors" data-i18n="nav_contact">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="lang-dropdown">
+                        <button class="flex items-center space-x-1 text-gray-600 hover:text-afghan-teal transition-colors py-2">
+                            <i class="fas fa-globe"></i>
+                            <span id="current-lang">EN</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="lang-dropdown-content">
+                            <a href="#" class="active" onclick="setLanguage('en'); return false;">🇬🇧 English</a>
+                            <a href="#" onclick="setLanguage('cs'); return false;">🇨🇿 Čeština</a>
+                            <a href="#" onclick="setLanguage('de'); return false;">🇩🇪 Deutsch</a>
+                            <a href="#" onclick="setLanguage('fr'); return false;">🇫🇷 Français</a>
+                            <a href="#" onclick="setLanguage('es'); return false;">🇪🇸 Español</a>
+                            <a href="#" onclick="setLanguage('ar'); return false;">🇸🇦 العربية</a>
+                            <a href="#" onclick="setLanguage('prs'); return false;">🇦🇫 دری</a>
+                            <a href="#" onclick="setLanguage('ps'); return false;">🇦🇫 پښتو</a>
+                        </div>
+                    </div>
+
+                    <button onclick="toggleCart()" class="relative p-2 text-gray-600 hover:text-afghan-teal transition-colors" aria-label="Shopping cart">
+                        <i class="fas fa-shopping-bag text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-afghan-clay text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                    </button>
+                    <button onclick="document.getElementById('tours').scrollIntoView({behavior:'smooth'})" class="hidden md:block bg-afghan-night text-white px-6 py-2.5 rounded-full font-medium hover:bg-afghan-teal transition-all transform hover:scale-105" data-i18n="nav_explore">
+                        Explore
+                    </button>
+                    <button class="md:hidden p-2 text-gray-600" onclick="toggleMobileMenu()" aria-label="Menu">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-sand-200">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#tours" class="block text-gray-600 font-medium py-2" data-i18n="nav_tours">Tours</a>
+                <a href="#marketplace" class="block text-gray-600 font-medium py-2" data-i18n="nav_marketplace">Marketplace</a>
+                <a href="#about" class="block text-gray-600 font-medium py-2" data-i18n="nav_about">About</a>
+                <a href="#vendors" class="block text-gray-600 font-medium py-2" data-i18n="nav_vendors">Become a vendor</a>
+                <a href="#contact" class="block text-gray-600 font-medium py-2" data-i18n="nav_contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 hero-bg overflow-hidden">
+        <div class="absolute inset-0 opacity-30">
+            <img src="https://kimi-web-img.moonshot.cn/img/peakvisor.com/4996c8cdc19b87008baa9f1bac03033e0db286ed.jpg" class="w-full h-full object-cover" alt="Afghanistan landscape">
+            <div class="absolute inset-0 bg-gradient-to-b from-afghan-night/80 via-afghan-night/60 to-afghan-teal/80"></div>
+        </div>
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-afghan-gold rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-afghan-teal rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl fade-in">
+                <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-1.5 mb-6 border border-white/20">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-sand-200 text-sm font-medium" data-i18n="hero_badge">Now booking for 2026 season</span>
+                </div>
+                <h1 class="font-serif text-5xl md:text-7xl font-bold text-white leading-tight mb-6" data-i18n="hero_title">
+                    The trusted travel & marketplace platform connecting the world with Afghanistan
+                </h1>
+                <p class="text-xl text-sand-200 mb-10 max-w-2xl leading-relaxed" data-i18n="hero_subtitle">
+                    Curated expeditions through the Hindu Kush. Authentic crafts shipped directly from Afghan artisans to your door.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#tours" class="inline-flex items-center justify-center bg-afghan-gold text-afghan-night px-8 py-4 rounded-full font-semibold text-lg hover:bg-white transition-all transform hover:scale-105" data-i18n="hero_cta_tours">
+                        Explore Tours <i class="fas fa-arrow-right ml-2 rtl-flip"></i>
+                    </a>
+                    <a href="#marketplace" class="inline-flex items-center justify-center bg-white/10 backdrop-blur-sm text-white border border-white/30 px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/20 transition-all" data-i18n="hero_cta_market">
+                        Visit Marketplace
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <span class="inline-block bg-afghan-teal/10 text-afghan-teal px-4 py-1.5 rounded-full text-sm font-semibold mb-4" data-i18n="about_badge">About Us</span>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-afghan-night mb-6" data-i18n="about_title">Crafted with purpose, powered by trust</h2>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed" data-i18n="about_text1">
+                        Afghanquest is operated by <strong>Coleez Commercial s.r.o</strong>, a Prague-based company dedicated to ethical commerce and cultural exchange.
+                    </p>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed" data-i18n="about_text2">
+                        We believe in transparent partnerships, fair compensation for artisans, and authentic experiences that honor Afghan heritage.
+                    </p>
+
+                    <div class="bg-sand-50 rounded-2xl p-6 border border-sand-200">
+                        <h4 class="font-bold text-afghan-night mb-4" data-i18n="about_company">Company Details</h4>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-building text-afghan-teal mt-1 mr-3"></i>
+                                <span><strong>Coleez Commercial s.r.o</strong><br><span class="text-sm text-gray-500">Prague, Czech Republic</span></span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-phone text-afghan-teal mr-3"></i>
+                                <a href="tel:+420776699918" class="hover:text-afghan-teal transition-colors">+420 776 699 918</a>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-envelope text-afghan-teal mr-3"></i>
+                                <div>
+                                    <a href="mailto:Info@afghanquest.eu" class="hover:text-afghan-teal transition-colors">Info@afghanquest.eu</a>
+                                    <span class="text-gray-400 mx-2">|</span>
+                                    <a href="mailto:contact@afghanquest.eu" class="hover:text-afghan-teal transition-colors">contact@afghanquest.eu</a>
+                                </div>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fab fa-whatsapp text-afghan-teal mr-3"></i>
+                                <a href="https://wa.me/420776699918" target="_blank" class="hover:text-afghan-teal transition-colors">WhatsApp Available</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="relative fade-in fade-in-delay-2">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-afghan-teal to-afghan-gold rounded-3xl opacity-20 blur-2xl"></div>
+                    <img src="https://images.unsplash.com/photo-1528642474498-1af0c17fd8c3?w=800&auto=format&fit=crop&q=80" alt="Afghan artisan weaving carpet" class="relative rounded-2xl shadow-2xl w-full object-cover aspect-[4/3]" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tours -->
+    <section id="tours" class="py-20 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 fade-in">
+                <div>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-afghan-night mb-4" data-i18n="tours_title">Curated Expeditions</h2>
+                    <p class="text-gray-600 text-lg max-w-xl" data-i18n="tours_subtitle">Small-group journeys led by expert local guides through Afghanistan's most breathtaking landscapes.</p>
+                </div>
+                <button onclick="alert('Full tour catalog coming soon!')" class="text-afghan-teal font-semibold mt-4 md:mt-0 hover:underline flex items-center cursor-pointer bg-transparent border-none">
+                    <span data-i18n="tours_view_all">View all tours</span> <i class="fas fa-arrow-right ml-2 rtl-flip"></i>
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group cursor-pointer fade-in fade-in-delay-1" onclick="openTourModal('bamiyan')">
+                    <div class="relative overflow-hidden rounded-2xl mb-4 aspect-[4/3]">
+                        <img src="https://kimi-web-img.moonshot.cn/img/whc.unesco.org/3290a7ba8489041b3359ed96e1a8cab0625caa4b.jpg" alt="Bamiyan Valley" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-semibold text-afghan-night">
+                            <i class="fas fa-star text-yellow-500 mr-1"></i> 4.9
+                        </div>
+                        <div class="absolute bottom-4 right-4 bg-afghan-teal text-white rounded-full px-4 py-1.5 text-sm font-semibold">6 days</div>
+                    </div>
+                    <div class="flex items-start justify-between mb-2">
+                        <div>
+                            <p class="text-sm text-afghan-teal font-semibold uppercase tracking-wider mb-1" data-i18n="region_central">Central Afghanistan</p>
+                            <h3 class="font-serif text-2xl font-bold text-afghan-night group-hover:text-afghan-teal transition-colors">Kabul Bazaars & Bamiyan</h3>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="text-gray-500 text-sm" data-i18n="tour_from">From</span>
+                        <span class="text-2xl font-bold text-afghan-night">€1,180</span>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer fade-in fade-in-delay-2" onclick="openTourModal('herat')">
+                    <div class="relative overflow-hidden rounded-2xl mb-4 aspect-[4/3]">
+                        <img src="https://kimi-web-img.moonshot.cn/img/t3.ftcdn.net/8a4a3e80a26f8c4fbca577a9bf244f4d99ee5e32.jpg" alt="Herat Citadel" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-semibold text-afghan-night">
+                            <i class="fas fa-star text-yellow-500 mr-1"></i> 4.8
+                        </div>
+                        <div class="absolute bottom-4 right-4 bg-afghan-teal text-white rounded-full px-4 py-1.5 text-sm font-semibold">8 days</div>
+                    </div>
+                    <div class="flex items-start justify-between mb-2">
+                        <div>
+                            <p class="text-sm text-afghan-teal font-semibold uppercase tracking-wider mb-1" data-i18n="region_west">Western Afghanistan</p>
+                            <h3 class="font-serif text-2xl font-bold text-afghan-night group-hover:text-afghan-teal transition-colors">Herat Citadel & Mosques</h3>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="text-gray-500 text-sm" data-i18n="tour_from">From</span>
+                        <span class="text-2xl font-bold text-afghan-night">€1,450</span>
+                    </div>
+                </div>
+
+                <div class="group cursor-pointer fade-in fade-in-delay-3" onclick="openTourModal('pamir')">
+                    <div class="relative overflow-hidden rounded-2xl mb-4 aspect-[4/3]">
+                        <img src="https://kimi-web-img.moonshot.cn/img/adventurepakistan.com/48e87ffcd5dafa70fb9f77b4b91cc02e21217ca6.jpg" alt="Wakhan Corridor" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-semibold text-afghan-night">
+                            <i class="fas fa-star text-yellow-500 mr-1"></i> 5.0
+                        </div>
+                        <div class="absolute bottom-4 right-4 bg-afghan-teal text-white rounded-full px-4 py-1.5 text-sm font-semibold">12 days</div>
+                    </div>
+                    <div class="flex items-start justify-between mb-2">
+                        <div>
+                            <p class="text-sm text-afghan-teal font-semibold uppercase tracking-wider mb-1" data-i18n="region_wakhan">Wakhan Corridor</p>
+                            <h3 class="font-serif text-2xl font-bold text-afghan-night group-hover:text-afghan-teal transition-colors">Wakhan & Pamir Trek</h3>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="text-gray-500 text-sm" data-i18n="tour_from">From</span>
+                        <span class="text-2xl font-bold text-afghan-night">€2,200</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace -->
+    <section id="marketplace" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-afghan-night mb-4" data-i18n="market_title">The Marketplace</h2>
+                <p class="text-gray-600 text-lg mb-2" data-i18n="market_subtitle">Authentic crafts, direct from Afghan artisans</p>
+                <p class="text-sm text-gray-500" data-i18n="market_desc">Every piece is sourced ethically and shipped from the artisan to your door. 100% of the craft revenue goes back to the maker and their community.</p>
+            </div>
+
+            <div class="flex justify-center gap-3 mb-12 flex-wrap fade-in">
+                <button onclick="filterProducts('all')" class="filter-btn active px-6 py-2.5 rounded-full border-2 border-afghan-night bg-afghan-night text-white font-medium transition-all" data-filter="all" data-i18n="market_filter_all">All</button>
+                <button onclick="filterProducts('textiles')" class="filter-btn px-6 py-2.5 rounded-full border-2 border-afghan-night text-afghan-night font-medium hover:bg-afghan-night hover:text-white transition-all" data-filter="textiles" data-i18n="market_filter_textiles">Textiles</button>
+                <button onclick="filterProducts('food')" class="filter-btn px-6 py-2.5 rounded-full border-2 border-afghan-night text-afghan-night font-medium hover:bg-afghan-night hover:text-white transition-all" data-filter="food" data-i18n="market_filter_food">Food & Spice</button>
+                <button onclick="filterProducts('jewelry')" class="filter-btn px-6 py-2.5 rounded-full border-2 border-afghan-night text-afghan-night font-medium hover:bg-afghan-night hover:text-white transition-all" data-filter="jewelry" data-i18n="market_filter_jewelry">Jewelry</button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8" id="products-grid">
+                <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm" data-category="textiles">
+                    <div class="relative aspect-square overflow-hidden bg-gray-100">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.kirishianrugs.com/1bb5325cf95d8726d905f50446348d127f8dd6ce.webp" alt="Hand-knotted Baluchi rug from Herat" class="w-full h-full object-cover" loading="lazy">
+                        <button onclick="addToCart('Hand-knotted Baluchi rug', 480, 'Fatima · Herat')" class="absolute bottom-4 right-4 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center text-afghan-night hover:bg-afghan-teal hover:text-white transition-all transform hover:scale-110" aria-label="Add to cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="p-5">
+                        <p class="text-xs text-afghan-teal font-semibold uppercase tracking-wider mb-1">Fatima · Herat</p>
+                        <h3 class="font-serif text-lg font-bold text-afghan-night mb-2" data-i18n="prod_rug">Hand-knotted Baluchi rug</h3>
+                        <p class="text-xl font-bold text-afghan-night">€480</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm" data-category="food">
+                    <div class="relative aspect-square overflow-hidden bg-gray-100">
+                        <img src="https://kimi-web-img.moonshot.cn/img/hereheremarket.com/efcc0a8870aaddd823e81c9f35435398acd256ae.jpg" alt="Pure Afghan saffron from Herat" class="w-full h-full object-cover" loading="lazy">
+                        <button onclick="addToCart('Pure red saffron, 5g', 38, 'Karim · Herat')" class="absolute bottom-4 right-4 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center text-afghan-night hover:bg-afghan-teal hover:text-white transition-all transform hover:scale-110" aria-label="Add to cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="p-5">
+                        <p class="text-xs text-afghan-teal font-semibold uppercase tracking-wider mb-1">Karim · Herat</p>
+                        <h3 class="font-serif text-lg font-bold text-afghan-night mb-2" data-i18n="prod_saffron">Pure red saffron, 5g</h3>
+                        <p class="text-xl font-bold text-afghan-night">€38</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm" data-category="jewelry">
+                    <div class="relative aspect-square overflow-hidden bg-gray-100">
+                        <img src="https://kimi-web-img.moonshot.cn/img/pippasmall.com/e11d2a9ca055bc6732206e590d8709e7acc855c2.jpg" alt="Lapis lazuli pendant from Badakhshan" class="w-full h-full object-cover" loading="lazy">
+                        <button onclick="addToCart('Lapis lazuli pendant', 95, 'Yusuf · Badakhshan')" class="absolute bottom-4 right-4 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center text-afghan-night hover:bg-afghan-teal hover:text-white transition-all transform hover:scale-110" aria-label="Add to cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="p-5">
+                        <p class="text-xs text-afghan-teal font-semibold uppercase tracking-wider mb-1">Yusuf · Badakhshan</p>
+                        <h3 class="font-serif text-lg font-bold text-afghan-night mb-2" data-i18n="prod_lapis">Lapis lazuli pendant</h3>
+                        <p class="text-xl font-bold text-afghan-night">€95</p>
+                    </div>
+                </div>
+
+                <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm" data-category="textiles">
+                    <div class="relative aspect-square overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1575414003591-ece8d0416c7a?w=600&auto=format&fit=crop&q=80" alt="Traditional Afghan kilim runner" class="w-full h-full object-cover" loading="lazy">
+                        <button onclick="addToCart('Wool kilim runner', 320, 'Zahra · Mazar')" class="absolute bottom-4 right-4 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center text-afghan-night hover:bg-afghan-teal hover:text-white transition-all transform hover:scale-110" aria-label="Add to cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="p-5">
+                        <p class="text-xs text-afghan-teal font-semibold uppercase tracking-wider mb-1">Zahra · Mazar</p>
+                        <h3 class="font-serif text-lg font-bold text-afghan-night mb-2" data-i18n="prod_kilim">Wool kilim runner</h3>
+                        <p class="text-xl font-bold text-afghan-night">€320</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button onclick="document.getElementById('marketplace').scrollIntoView({behavior:'smooth'})" class="inline-flex items-center text-afghan-teal font-semibold hover:underline text-lg cursor-pointer bg-transparent border-none">
+                    <span data-i18n="market_visit">Visit the marketplace</span> <i class="fas fa-arrow-right ml-2 rtl-flip"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vendors -->
+    <section id="vendors" class="py-20 bg-afghan-night text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-afghan-gold rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6" data-i18n="vendors_title">Are you a guide or artisan? Join us.</h2>
+                    <p class="text-sand-200 text-lg mb-8 leading-relaxed" data-i18n="vendors_text">
+                        Afghanquest is built by and for Afghans. Whether you lead expeditions through the Hindu Kush or weave kilims in Herat, we'll help you find your audience.
+                    </p>
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 bg-afghan-teal rounded-full flex items-center justify-center mt-0.5 mr-4 flex-shrink-0">
+                                <i class="fas fa-check text-xs"></i>
+                            </div>
+                            <span class="text-sand-100" data-i18n="vendors_benefit1">Direct payments to your account — no middlemen</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 bg-afghan-teal rounded-full flex items-center justify-center mt-0.5 mr-4 flex-shrink-0">
+                                <i class="fas fa-check text-xs"></i>
+                            </div>
+                            <span class="text-sand-100" data-i18n="vendors_benefit2">We handle EU marketing, logistics, and customer support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 bg-afghan-teal rounded-full flex items-center justify-center mt-0.5 mr-4 flex-shrink-0">
+                                <i class="fas fa-check text-xs"></i>
+                            </div>
+                            <span class="text-sand-100" data-i18n="vendors_benefit3">Keep 85-100% of your revenue</span>
+                        </li>
+                    </ul>
+                    <button onclick="openVendorModal()" class="bg-afghan-gold text-afghan-night px-8 py-4 rounded-full font-bold text-lg hover:bg-white transition-all transform hover:scale-105 inline-flex items-center" data-i18n="vendors_cta">
+                        Become a vendor <i class="fas fa-arrow-right ml-2 rtl-flip"></i>
+                    </button>
+                </div>
+                <div class="relative fade-in fade-in-delay-2">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.kirishianrugs.com/1bb5325cf95d8726d905f50446348d127f8dd6ce.webp" class="rounded-2xl shadow-2xl transform translate-y-8 object-cover h-64 w-full" alt="Afghan artisan" loading="lazy">
+                        <img src="https://kimi-web-img.moonshot.cn/img/adventurepakistan.com/48e87ffcd5dafa70fb9f77b4b91cc02e21217ca6.jpg" class="rounded-2xl shadow-2xl object-cover h-64 w-full" alt="Afghan guide" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Invest -->
+    <section id="invest" class="py-20 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 fade-in">
+                    <div class="inline-block bg-afghan-teal/10 text-afghan-teal px-4 py-1.5 rounded-full text-sm font-semibold mb-6" data-i18n="invest_badge">Investment Opportunity</div>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-afghan-night mb-6" data-i18n="invest_title">Invest in the rebirth of Afghan tourism & craft</h2>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed" data-i18n="invest_text">
+                        Afghanquest.eu is the first European-based marketplace pairing curated Afghan expeditions with direct-from-artisan goods. We're raising to scale guides, logistics, and storytelling across the EU.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-8 mb-10">
+                        <div>
+                            <p class="text-3xl font-bold text-afghan-night mb-1">€1.2M</p>
+                            <p class="text-sm text-gray-500" data-i18n="invest_target">Round target</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-afghan-night mb-1">34</p>
+                            <p class="text-sm text-gray-500" data-i18n="invest_vendors">Vendors onboarded</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-afghan-night mb-1">EU</p>
+                            <p class="text-sm text-gray-500" data-i18n="invest_hq">HQ & payments</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 mb-10">
+                        <div class="flex items-start">
+                            <i class="fas fa-mountain text-afghan-teal mt-1 mr-4 text-xl"></i>
+                            <div>
+                                <h4 class="font-bold text-afghan-night" data-i18n="invest_point1_title">Untapped market</h4>
+                                <p class="text-gray-600 text-sm" data-i18n="invest_point1_text">First-mover platform connecting EU travelers with vetted Afghan operators and artisans.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-coins text-afghan-teal mt-1 mr-4 text-xl"></i>
+                            <div>
+                                <h4 class="font-bold text-afghan-night" data-i18n="invest_point2_title">Two revenue streams</h4>
+                                <p class="text-gray-600 text-sm" data-i18n="invest_point2_text">Commission on tour bookings plus take-rate on marketplace orders shipped worldwide.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-heart text-afghan-teal mt-1 mr-4 text-xl"></i>
+                            <div>
+                                <h4 class="font-bold text-afghan-night" data-i18n="invest_point3_title">Impact you can measure</h4>
+                                <p class="text-gray-600 text-sm" data-i18n="invest_point3_text">Every euro is traceable to a guide, family, or artisan workshop on the ground.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="openInvestModal()" class="bg-afghan-night text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-afghan-teal transition-all transform hover:scale-105 inline-flex items-center" data-i18n="invest_cta">
+                        Request the investor deck <i class="fas fa-arrow-right ml-2 rtl-flip"></i>
+                    </button>
+                </div>
+                <div class="order-1 lg:order-2 fade-in fade-in-delay-2">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-afghan-teal to-afghan-gold rounded-3xl opacity-20 blur-2xl"></div>
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.penguintravel.com/972c785f8c77c37b66d1371463b06bb77a03c08e.jpg" alt="Wakhan Corridor" class="relative rounded-2xl shadow-2xl w-full object-cover aspect-[4/3]" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-afghan-night mb-4" data-i18n="contact_title">Get in Touch</h2>
+                <p class="text-gray-600 text-lg" data-i18n="contact_subtitle">Questions about tours, products, or partnerships? We're here to help.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 fade-in">
+                <div class="bg-sand-50 rounded-2xl p-8 border border-sand-200">
+                    <h3 class="font-serif text-2xl font-bold text-afghan-night mb-6" data-i18n="contact_info">Contact Information</h3>
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <div class="w-12 h-12 bg-afghan-teal/10 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-building text-afghan-teal text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-afghan-night">Company</p>
+                                <p class="text-gray-600">Coleez Commercial s.r.o<br><span class="text-sm">Prague, Czech Republic</span></p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-12 h-12 bg-afghan-teal/10 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-phone text-afghan-teal text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-afghan-night" data-i18n="contact_phone">Phone</p>
+                                <a href="tel:+420776699918" class="text-gray-600 hover:text-afghan-teal transition-colors">+420 776 699 918</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-12 h-12 bg-afghan-teal/10 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-envelope text-afghan-teal text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-afghan-night">Email</p>
+                                <a href="mailto:Info@afghanquest.eu" class="text-afghan-teal font-semibold hover:underline block mb-1">Info@afghanquest.eu</a>
+                                <a href="mailto:contact@afghanquest.eu" class="text-afghan-teal hover:underline">contact@afghanquest.eu</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-12 h-12 bg-afghan-teal/10 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fab fa-whatsapp text-afghan-teal text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-afghan-night" data-i18n="contact_whatsapp">WhatsApp</p>
+                                <a href="https://wa.me/420776699918" target="_blank" class="text-gray-600 hover:text-afghan-teal transition-colors">Chat with us</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <form action="mailto:contact@afghanquest.eu" method="GET" enctype="text/plain" class="space-y-5">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="contact_form_name">Full Name *</label>
+                        <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none transition-all">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="contact_form_email">Email Address *</label>
+                        <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none transition-all">
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="contact_form_subject">Subject</label>
+                        <select id="subject" name="subject" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none transition-all">
+                            <option value="">Select a topic...</option>
+                            <option value="tour" data-i18n="contact_subject_tour">Tour Inquiry</option>
+                            <option value="product" data-i18n="contact_subject_product">Product Question</option>
+                            <option value="vendor" data-i18n="contact_subject_vendor">Become a Vendor</option>
+                            <option value="invest" data-i18n="contact_subject_invest">Investment Opportunity</option>
+                            <option value="other" data-i18n="contact_subject_other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="contact_form_message">Message *</label>
+                        <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none transition-all resize-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-afghan-night text-white py-4 rounded-full font-bold text-lg hover:bg-afghan-teal transition-all transform hover:scale-[1.02]" data-i18n="contact_form_send">
+                        Send Message <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-afghan-night text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-afghan-teal rounded-lg flex items-center justify-center text-white font-serif text-xl font-bold">A</div>
+                        <span class="font-serif text-2xl font-bold tracking-tight">Afghanquest</span>
+                    </div>
+                    <p class="text-sand-300 leading-relaxed max-w-sm mb-6">
+                        The trusted travel and marketplace platform connecting the world with Afghanistan's landscapes, culture, and craft.
+                    </p>
+                    <div class="flex items-center space-x-4">
+                        <a href="https://wa.me/420776699918" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-afghan-teal transition-colors" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-afghan-teal transition-colors" aria-label="Instagram">
+                            <i class="fab fa-instagram text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-afghan-teal transition-colors" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4" data-i18n="footer_explore">Explore</h4>
+                    <ul class="space-y-3 text-sand-300">
+                        <li><a href="#tours" class="hover:text-white transition-colors" data-i18n="nav_tours">Tours</a></li>
+                        <li><a href="#marketplace" class="hover:text-white transition-colors" data-i18n="nav_marketplace">Marketplace</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors" data-i18n="nav_about">About Us</a></li>
+                        <li><a href="#vendors" class="hover:text-white transition-colors" data-i18n="nav_vendors">Become a vendor</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4" data-i18n="footer_company">Company</h4>
+                    <ul class="space-y-3 text-sand-300">
+                        <li><a href="#about" class="hover:text-white transition-colors" data-i18n="nav_about">About</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Safety</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors" data-i18n="nav_contact">Contact</a></li>
+                        <li><a href="#" onclick="openPressModal(); return false;" class="hover:text-white transition-colors">Press</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4" data-i18n="footer_legal">Legal</h4>
+                    <ul class="space-y-3 text-sand-300">
+                        <li><a href="/privacy" class="hover:text-white transition-colors" data-i18n="footer_privacy">Privacy Policy</a></li>
+                        <li><a href="/terms" class="hover:text-white transition-colors" data-i18n="footer_terms">Terms of Service</a></li>
+                        <li><a href="/cookies" class="hover:text-white transition-colors" data-i18n="footer_cookies">Cookie Policy</a></li>
+                    </ul>
+                    <p class="text-xs text-sand-400 mt-4">
+                        Operated by:<br>
+                        <strong>Coleez Commercial s.r.o</strong><br>
+                        Prague, Czech Republic
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-sand-400">
+                <p>© 2026 Afghanquest.eu — <span data-i18n="footer_rights">All rights reserved.</span></p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="/privacy" class="hover:text-white transition-colors" data-i18n="footer_privacy">Privacy</a>
+                    <a href="/terms" class="hover:text-white transition-colors" data-i18n="footer_terms">Terms</a>
+                    <a href="#contact" class="hover:text-white transition-colors" data-i18n="nav_contact">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="bg-white rounded-2xl max-w-md w-full max-h-[80vh] overflow-hidden shadow-2xl transform transition-all">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h3 id="cart-title" class="font-serif text-2xl font-bold text-afghan-night" data-i18n="cart_title">Your Bag</h3>
+                <button onclick="toggleCart()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors" aria-label="Close cart">
+                    <i class="fas fa-times text-gray-500"></i>
+                </button>
+            </div>
+            <div id="cart-items" class="p-6 overflow-y-auto max-h-96 space-y-4"></div>
+            <div class="p-6 border-t border-gray-100 bg-sand-50">
+                <div class="flex justify-between mb-4 text-lg font-bold text-afghan-night">
+                    <span data-i18n="cart_total">Total</span>
+                    <span id="cart-total">€0</span>
+                </div>
+                <button onclick="alert('Checkout will be available soon. Thank you for your interest!')" class="w-full bg-afghan-night text-white py-3 rounded-full font-semibold hover:bg-afghan-teal transition-all" data-i18n="cart_checkout">
+                    Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tour Modal -->
+    <div id="tour-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="relative h-64">
+                <img id="tour-modal-img" src="" class="w-full h-full object-cover" alt="">
+                <button onclick="closeTourModal()" class="absolute top-4 right-4 w-10 h-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow-lg hover:bg-white transition-colors" aria-label="Close">
+                    <i class="fas fa-times text-afghan-night"></i>
+                </button>
+            </div>
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-4">
+                    <span id="tour-modal-region" class="text-afghan-teal font-semibold uppercase tracking-wider text-sm"></span>
+                    <div class="flex items-center space-x-1 text-yellow-500">
+                        <i class="fas fa-star"></i>
+                        <span id="tour-modal-rating" class="text-afghan-night font-bold"></span>
+                    </div>
+                </div>
+                <h3 id="tour-modal-title" class="font-serif text-3xl font-bold text-afghan-night mb-4"></h3>
+                <p class="text-gray-600 mb-6 leading-relaxed" data-i18n="tour_details">
+                    Experience the authentic beauty of Afghanistan with our expert local guides. This carefully curated journey includes accommodation, meals, internal transport, and 24/7 support from our EU-based operations team.
+                </p>
+                <div class="grid grid-cols-3 gap-4 mb-8">
+                    <div class="bg-sand-50 rounded-xl p-4 text-center">
+                        <i class="fas fa-clock text-afghan-teal mb-2 text-xl"></i>
+                        <p class="text-sm text-gray-500" data-i18n="tour_duration">Duration</p>
+                        <p id="tour-modal-duration" class="font-bold text-afghan-night"></p>
+                    </div>
+                    <div class="bg-sand-50 rounded-xl p-4 text-center">
+                        <i class="fas fa-users text-afghan-teal mb-2 text-xl"></i>
+                        <p class="text-sm text-gray-500" data-i18n="tour_group">Group Size</p>
+                        <p class="font-bold text-afghan-night">Max 8</p>
+                    </div>
+                    <div class="bg-sand-50 rounded-xl p-4 text-center">
+                        <i class="fas fa-shield-alt text-afghan-teal mb-2 text-xl"></i>
+                        <p class="text-sm text-gray-500" data-i18n="tour_safety">Safety</p>
+                        <p class="font-bold text-afghan-night">Vetted</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500" data-i18n="tour_from">From</p>
+                        <p id="tour-modal-price" class="text-3xl font-bold text-afghan-night"></p>
+                    </div>
+                    <button onclick="openBookingModal(document.getElementById('tour-modal-title').textContent)" class="bg-afghan-night text-white px-8 py-3 rounded-full font-bold hover:bg-afghan-teal transition-all transform hover:scale-105" data-i18n="tour_book">
+                        Book Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-serif text-2xl font-bold text-afghan-night" data-i18n="booking_title">Book Your Adventure</h3>
+                <button onclick="closeBookingModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center" aria-label="Close">
+                    <i class="fas fa-times text-gray-500"></i>
+                </button>
+            </div>
+            <form onsubmit="submitBooking(event)" class="space-y-4">
+                <input type="hidden" id="booking-tour-id" name="tour_id">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1" data-i18n="booking_tour">Selected Tour</label>
+                    <p id="booking-tour-name" class="font-semibold text-afghan-night bg-sand-50 px-4 py-3 rounded-xl"></p>
+                    <p id="booking-tour-price" class="text-afghan-teal font-bold mt-1"></p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1" data-i18n="contact_form_name">Full Name *</label>
+                    <input type="text" name="name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1" data-i18n="contact_form_email">Email Address *</label>
+                    <input type="email" name="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Number of Travelers *</label>
+                    <select name="travelers" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none">
+                        <option value="1">1 person</option>
+                        <option value="2">2 people</option>
+                        <option value="3">3 people</option>
+                        <option value="4">4 people</option>
+                        <option value="5+">5+ people (group)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Start Date</label>
+                    <input type="date" name="date" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Special Requests or Questions</label>
+                    <textarea name="notes" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-afghan-night text-white py-4 rounded-full font-bold text-lg hover:bg-afghan-teal transition-all" data-i18n="booking_submit">
+                    Submit Booking Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Press Modal -->
+    <div id="press-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-serif text-2xl font-bold text-afghan-night">Press & Media</h3>
+                <button onclick="closePressModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center" aria-label="Close">
+                    <i class="fas fa-times text-gray-500"></i>
+                </button>
+            </div>
+            <p class="text-gray-600 mb-6">For press inquiries, high-resolution images, or interview requests, please contact:</p>
+            <div class="bg-sand-50 rounded-xl p-4 mb-6">
+                <p class="font-semibold text-afghan-night">Media Contact</p>
+                <a href="mailto:Info@afghanquest.eu" class="text-afghan-teal hover:underline">Info@afghanquest.eu</a>
+                <p class="text-sm text-gray-500 mt-2">or</p>
+                <a href="mailto:contact@afghanquest.eu" class="text-afghan-teal hover:underline">contact@afghanquest.eu</a>
+            </div>
+            <p class="text-sm text-gray-500">We typically respond within 24 hours on business days.</p>
+        </div>
+    </div>
+
+    <!-- Vendor Modal -->
+    <div id="vendor-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-serif text-2xl font-bold text-afghan-night" data-i18n="vendor_form_title">Join Afghanquest</h3>
+                <button onclick="closeVendorModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center" aria-label="Close">
+                    <i class="fas fa-times text-gray-500"></i>
+                </button>
+            </div>
+            <form action="mailto:contact@afghanquest.eu" method="GET" enctype="text/plain" class="space-y-4">
+                <input type="hidden" name="_subject" value="New Vendor Application">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1" data-i18n="label_name">Full Name</label>
+                    <input type="text" name="name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1" data-i18n="label_email">Email</label>
+                    <input type="email" name="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1" data-i18n="label_role">I am a...</label>
+                    <select name="type" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none transition-all">
+                        <option data-i18n="role_guide">Tour Guide</option>
+                        <option data-i18n="role_artisan">Artisan / Craftsperson</option>
+                        <option data-i18n="role_both">Both</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1" data-i18n="label_city">City / Province</label>
+                    <input type="text" name="location" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none transition-all">
+                </div>
+                <button type="submit" class="w-full bg-afghan-night text-white py-3 rounded-full font-bold hover:bg-afghan-teal transition-all mt-2" data-i18n="submit">
+                    Submit Application
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Invest Modal -->
+    <div id="invest-modal" class="modal fixed inset-0 z-50 items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-serif text-2xl font-bold text-afghan-night" data-i18n="invest_form_title">Request Investor Deck</h3>
+                <button onclick="closeInvestModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center" aria-label="Close">
+                    <i class="fas fa-times text-gray-500"></i>
+                </button>
+            </div>
+            <form action="mailto:contact@afghanquest.eu" method="GET" enctype="text/plain" class="space-y-4">
+                <input type="hidden" name="_subject" value="Investor Deck Request">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1" data-i18n="label_name">Full Name</label>
+                    <input type="text" name="name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1" data-i18n="label_work_email">Work Email</label>
+                    <input type="email" name="email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1" data-i18n="label_company">Company / Fund</label>
+                    <input type="text" name="company" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-afghan-teal focus:ring-2 focus:ring-afghan-teal/20 outline-none transition-all">
+                </div>
+                <button type="submit" class="w-full bg-afghan-night text-white py-3 rounded-full font-bold hover:bg-afghan-teal transition-all mt-2" data-i18n="request_deck">
+                    Request Deck
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Translations (8 languages)
+        const translations = {
+            en: {
+                nav_tours: "Tours", nav_marketplace: "Marketplace", nav_about: "About",
+                nav_vendors: "Become a vendor", nav_invest: "Invest", nav_contact: "Contact",
+                nav_explore: "Explore", hero_badge: "Now booking for 2026 season",
+                hero_title: "The trusted travel & marketplace platform connecting the world with Afghanistan",
+                hero_subtitle: "Curated expeditions through the Hindu Kush. Authentic crafts shipped directly from Afghan artisans to your door.",
+                hero_cta_tours: "Explore Tours", hero_cta_market: "Visit Marketplace",
+                about_badge: "About Us", about_title: "Crafted with purpose, powered by trust",
+                about_text1: "Afghanquest is operated by <strong>Coleez Commercial s.r.o</strong>, a Prague-based company dedicated to ethical commerce and cultural exchange.",
+                about_text2: "We believe in transparent partnerships, fair compensation for artisans, and authentic experiences that honor Afghan heritage.",
+                about_company: "Company Details", tours_title: "Curated Expeditions",
+                tours_subtitle: "Small-group journeys led by expert local guides through Afghanistan's most breathtaking landscapes.",
+                tours_view_all: "View all tours", tour_from: "From", tour_duration: "Duration",
+                tour_group: "Group Size", tour_safety: "Safety", tour_book: "Book Now",
+                tour_details: "Experience the authentic beauty of Afghanistan with our expert local guides. This carefully curated journey includes accommodation, meals, internal transport, and 24/7 support from our EU-based operations team.",
+                region_central: "Central Afghanistan", region_west: "Western Afghanistan", region_wakhan: "Wakhan Corridor",
+                market_title: "The Marketplace", market_subtitle: "Authentic crafts, direct from Afghan artisans",
+                market_desc: "Every piece is sourced ethically and shipped from the artisan to your door. 100% of the craft revenue goes back to the maker and their community.",
+                market_filter_all: "All", market_filter_textiles: "Textiles",
+                market_filter_food: "Food & Spice", market_filter_jewelry: "Jewelry",
+                prod_rug: "Hand-knotted Baluchi rug", prod_saffron: "Pure red saffron, 5g",
+                prod_lapis: "Lapis lazuli pendant", prod_kilim: "Wool kilim runner",
+                market_visit: "Visit the marketplace", vendors_title: "Are you a guide or artisan? Join us.",
+                vendors_text: "Afghanquest is built by and for Afghans. Whether you lead expeditions through the Hindu Kush or weave kilims in Herat, we'll help you find your audience.",
+                vendors_benefit1: "Direct payments to your account — no middlemen",
+                vendors_benefit2: "We handle EU marketing, logistics, and customer support",
+                vendors_benefit3: "Keep 85-100% of your revenue", vendors_cta: "Become a vendor",
+                invest_badge: "Investment Opportunity", invest_title: "Invest in the rebirth of Afghan tourism & craft",
+                invest_text: "Afghanquest.eu is the first European-based marketplace pairing curated Afghan expeditions with direct-from-artisan goods. We're raising to scale guides, logistics, and storytelling across the EU.",
+                invest_target: "Round target", invest_vendors: "Vendors onboarded", invest_hq: "HQ & payments",
+                invest_point1_title: "Untapped market", invest_point1_text: "First-mover platform connecting EU travelers with vetted Afghan operators and artisans.",
+                invest_point2_title: "Two revenue streams", invest_point2_text: "Commission on tour bookings plus take-rate on marketplace orders shipped worldwide.",
+                invest_point3_title: "Impact you can measure", invest_point3_text: "Every euro is traceable to a guide, family, or artisan workshop on the ground.",
+                invest_cta: "Request the investor deck", contact_title: "Get in Touch",
+                contact_subtitle: "Questions about tours, products, or partnerships? We're here to help.",
+                contact_info: "Contact Information", contact_phone: "Phone",
+                contact_whatsapp: "WhatsApp", contact_form_name: "Full Name",
+                contact_form_email: "Email Address", contact_form_subject: "Subject",
+                contact_form_message: "Message", contact_form_send: "Send Message",
+                contact_subject_tour: "Tour Inquiry", contact_subject_product: "Product Question",
+                contact_subject_vendor: "Become a Vendor", contact_subject_invest: "Investment Opportunity",
+                contact_subject_other: "Other", footer_explore: "Explore",
+                footer_company: "Company", footer_legal: "Legal", footer_about: "About",
+                footer_safety: "Safety", footer_contact: "Contact", footer_press: "Press",
+                footer_privacy: "Privacy Policy", footer_terms: "Terms of Service",
+                footer_cookies: "Cookie Policy", footer_rights: "All rights reserved.",
+                cart_title: "Your Bag", cart_empty: "Your bag is empty",
+                cart_total: "Total", cart_checkout: "Checkout",
+                booking_title: "Book Your Adventure", booking_tour: "Selected Tour",
+                booking_submit: "Submit Booking Request", booking_success: "Thank you! We'll contact you within 24 hours to confirm your booking.",
+                vendor_form_title: "Join Afghanquest", invest_form_title: "Request Investor Deck",
+                label_name: "Full Name", label_email: "Email", label_role: "I am a...", label_city: "City / Province",
+                role_guide: "Tour Guide", role_artisan: "Artisan / Craftsperson", role_both: "Both",
+                label_work_email: "Work Email", label_company: "Company / Fund",
+                submit: "Submit Application", request_deck: "Request Deck"
+            },
+            cs: {
+                nav_tours: "Zájezdy", nav_marketplace: "Tržiště", nav_about: "O nás",
+                nav_vendors: "Staňte se prodejcem", nav_invest: "Investujte", nav_contact: "Kontakt",
+                nav_explore: "Objevit", hero_badge: "Nyní rezervace na sezónu 2026",
+                hero_title: "Důvěryhodná platforma pro cestování a tržiště spojující svět s Afghánistánem",
+                hero_subtitle: "Kurátorské expedice Hindúkušem. Autentické řemeslné výrobky zasílané přímo od afghánských řemeslníků k vám domů.",
+                hero_cta_tours: "Prohlédnout zájezdy", hero_cta_market: "Navštívit tržiště",
+                about_badge: "O nás", about_title: "Tvořeno s účelem, poháněno důvěrou",
+                about_text1: "Afghanquest provozuje společnost <strong>Coleez Commercial s.r.o</strong> se sídlem v Praze, věnovaná etickému obchodu a kulturní výměně.",
+                about_text2: "Věříme v transparentní partnerství, spravedlivou odměnu pro řemeslníky a autentické zážitky, které ctí afghánské dědictví.",
+                about_company: "Údaje o společnosti", tours_title: "Kurátorské expedice",
+                tours_subtitle: "Cesty v malých skupinách vedené zkušenými místními průvodci nejúchvatnějšími krajinami Afghánistánu.",
+                tours_view_all: "Zobrazit všechny zájezdy", tour_from: "Od", tour_duration: "Délka",
+                tour_group: "Velikost skupiny", tour_safety: "Bezpečnost", tour_book: "Rezervovat",
+                tour_details: "Objevte autentickou krásu Afghánistánu s našimi zkušenými místními průvodci. Tato pečlivě vybraná cesta zahrnuje ubytování, stravování, vnitrostátní dopravu a nepřetržitou podporu od našeho provozního týmu sídlícího v EU.",
+                region_central: "Střední Afghánistán", region_west: "Západní Afghánistán", region_wakhan: "Wakžský koridor",
+                market_title: "Tržiště", market_subtitle: "Autentické řemeslné výrobky přímo od afghánských řemeslníků",
+                market_desc: "Každý kus je eticky získán a odeslán od výrobce až k vašim dveřím. 100% příjmu z řemesla se vrací zpět tvůrci a jeho komunitě.",
+                market_filter_all: "Vše", market_filter_textiles: "Textil",
+                market_filter_food: "Jídlo a koření", market_filter_jewelry: "Šperky",
+                prod_rug: "Ručně vázaný balúčský koberec", prod_saffron: "Čistý červený šafrán, 5g",
+                prod_lapis: "Přívěsek z lapis lazuli", prod_kilim: "Vlněný kilim",
+                market_visit: "Navštívit tržiště", vendors_title: "Jste průvodce nebo řemeslník? Připojte se k nám.",
+                vendors_text: "Afghanquest je tvořen Afghánci pro Afghánce. Ať už vedete expedice Hindúkušem nebo tkáte kilimy v Herátu, pomůžeme vám najít vaše publikum.",
+                vendors_benefit1: "Přímé platby na váš účet — bez prostředníků",
+                vendors_benefit2: "Staráme se o marketing v EU, logistiku a zákaznickou podporu",
+                vendors_benefit3: "Ponechte si 85-100% svých příjmů", vendors_cta: "Staňte se prodejcem",
+                invest_badge: "Investiční příležitost", invest_title: "Investujte do obnovy afghánského cestovního ruchu a řemesel",
+                invest_text: "Afghanquest.eu je první evropský trh spojující vybrané afghánské expedice se zbožím přímo od řemeslníků.",
+                invest_target: "Cíl kola", invest_vendors: "Připojení prodejci", invest_hq: "Sídlo a platby v EU",
+                invest_point1_title: "Nezmapovaný trh", invest_point1_text: "Průkopnická platforma spojující evropské cestovatele s prověřenými afghánskými operátory a řemeslníky.",
+                invest_point2_title: "Dva zdroje příjmů", invest_point2_text: "Provize z rezervací zájezdů plus marže z objednávek tržiště odesílaných po celém světě.",
+                invest_point3_title: "Měřitelný dopad", invest_point3_text: "Každé euro je dohledatelné až k průvodci, rodině nebo řemeslné dílně v terénu.",
+                invest_cta: "Vyžádat si prezentaci pro investory", contact_title: "Napište nám",
+                contact_subtitle: "Dotazy k zájezdům, produktům nebo partnerství? Jsme tu pro vás.",
+                contact_info: "Kontaktní údaje", contact_phone: "Telefon",
+                contact_whatsapp: "WhatsApp", contact_form_name: "Celé jméno",
+                contact_form_email: "E-mailová adresa", contact_form_subject: "Předmět",
+                contact_form_message: "Zpráva", contact_form_send: "Odeslat zprávu",
+                contact_subject_tour: "Dotaz k zájezdu", contact_subject_product: "Dotaz k produktu",
+                contact_subject_vendor: "Staňte se prodejcem", contact_subject_invest: "Investiční příležitost",
+                contact_subject_other: "Jiné", footer_explore: "Prozkoumat",
+                footer_company: "Společnost", footer_legal: "Právní", footer_about: "O nás",
+                footer_safety: "Bezpečnost", footer_contact: "Kontakt", footer_press: "Tisk",
+                footer_privacy: "Zásady ochrany osobních údajů", footer_terms: "Podmínky služby",
+                footer_cookies: "Zásady cookies", footer_rights: "Všechna práva vyhrazena.",
+                cart_title: "Váš košík", cart_empty: "Váš košík je prázdný",
+                cart_total: "Celkem", cart_checkout: "K pokladně",
+                booking_title: "Rezervujte své dobrodružství", booking_tour: "Vybraný zájezd",
+                booking_submit: "Odeslat žádost o rezervaci", booking_success: "Děkujeme! Budeme vás kontaktovat do 24 hodin pro potvrzení rezervace.",
+                vendor_form_title: "Připojit se k Afghanquest", invest_form_title: "Vyžádat si prezentaci pro investory",
+                label_name: "Celé jméno", label_email: "E-mail", label_role: "Jsem...", label_city: "Město / Provincie",
+                role_guide: "Průvodce", role_artisan: "Řemeslník", role_both: "Obojí",
+                label_work_email: "Pracovní e-mail", label_company: "Společnost / Fond",
+                submit: "Odeslat přihlášku", request_deck: "Vyžádat si prezentaci"
+            },
+            de: {
+                nav_tours: "Touren", nav_marketplace: "Marktplatz", nav_about: "Über uns",
+                nav_vendors: "Verkäufer werden", nav_invest: "Investieren", nav_contact: "Kontakt",
+                nav_explore: "Entdecken", hero_badge: "Buchung für die Saison 2026",
+                hero_title: "Die vertrauenswürdige Reise- und Marktplatz-Plattform, die die Welt mit Afghanistan verbindet",
+                hero_subtitle: "Kuratierte Expeditionen durch den Hindukusch. Authentisches Handwerk, direkt von afghanischen Kunsthandwerkern zu Ihnen nach Hause geliefert.",
+                hero_cta_tours: "Touren entdecken", hero_cta_market: "Marktplatz besuchen",
+                about_badge: "Über uns", about_title: "Mit Zweck geschaffen, durch Vertrauen angetrieben",
+                about_text1: "Afghanquest wird betrieben von <strong>Coleez Commercial s.r.o</strong>, einem in Prag ansässigen Unternehmen für ethischen Handel und Kulturaustausch.",
+                about_text2: "Wir glauben an transparente Partnerschaften, faire Vergütung für Handwerker und authentische Erlebnisse, die das afghanische Erbe ehren.",
+                about_company: "Unternehmensdaten", tours_title: "Kuratierte Expeditionen",
+                tours_subtitle: "Kleingruppenreisen mit erfahrenen lokalen Guides durch Afghanistans atemberaubendste Landschaften.",
+                tours_view_all: "Alle Touren anzeigen", tour_from: "Ab", tour_duration: "Dauer",
+                tour_group: "Gruppengröße", tour_safety: "Sicherheit", tour_book: "Jetzt buchen",
+                tour_details: "Erleben Sie die authentische Schönheit Afghanistans mit unseren erfahrenen lokalen Guides. Diese sorgfältig kuratierte Reise umfasst Unterkunft, Mahlzeiten, interne Transporte und 24/7-Support von unserem in der EU ansässigen Operationsteam.",
+                region_central: "Zentralafghanistan", region_west: "Westafghanistan", region_wakhan: "Wakhan-Korridor",
+                market_title: "Der Marktplatz", market_subtitle: "Authentisches Handwerk, direkt von afghanischen Kunsthandwerkern",
+                market_desc: "Jedes Stück ist ethisch beschafft und wird vom Handwerker an Ihre Haustür geliefert. 100% des Handwerkserlöses gehen zurück an den Macher und seine Gemeinschaft.",
+                market_filter_all: "Alle", market_filter_textiles: "Textilien",
+                market_filter_food: "Gewürze", market_filter_jewelry: "Schmuck",
+                prod_rug: "Handgeknüpfter Belutsch-Teppich", prod_saffron: "Reiner roter Safran, 5g",
+                prod_lapis: "Lapislazuli-Anhänger", prod_kilim: "Woll-Kilim-Läufer",
+                market_visit: "Marktplatz besuchen", vendors_title: "Sind Sie Guide oder Handwerker? Werden Sie Teil unseres Netzwerks.",
+                vendors_text: "Afghanquest wird von Afghanen für Afghanen gebaut. Ob Sie Expeditionen durch den Hindukusch führen oder in Herat Kelims weben – wir helfen Ihnen, Ihr Publikum zu finden.",
+                vendors_benefit1: "Direktzahlungen auf Ihr Konto — keine Zwischenhändler",
+                vendors_benefit2: "Wir kümmern uns um EU-Marketing, Logistik und Kundensupport",
+                vendors_benefit3: "Behalten Sie 85–100% Ihrer Einnahmen", vendors_cta: "Verkäufer werden",
+                invest_badge: "Investmentmöglichkeit", invest_title: "Investieren Sie in die Wiedergeburt des afghanischen Tourismus und Handwerks",
+                invest_text: "Afghanquest.eu ist der erste europäische Marktplatz, der kuratierte afghanische Expeditionen mit direkt vom Handwerker bezogenen Waren verbindet.",
+                invest_target: "Finanzierungsziel", invest_vendors: "Eingebundene Verkäufer", invest_hq: "EU-Hauptsitz & Zahlungen",
+                invest_point1_title: "Unererschlossener Markt", invest_point1_text: "Pionierplattform, die EU-Reisende mit geprüften afghanischen Betreibern und Handwerkern verbindet.",
+                invest_point2_title: "Zwei Einnahmequellen", invest_point2_text: "Provision auf Reisebuchungen plus Gebühr auf Marktplatzbestellungen mit weltweitem Versand.",
+                invest_point3_title: "Messbare Wirkung", invest_point3_text: "Jeder Euro ist bis zu einem Guide, einer Familie oder einer Handwerkswerkstätte vor Ort nachvollziehbar.",
+                invest_cta: "Investoren-Präsentation anfordern", contact_title: "Kontakt aufnehmen",
+                contact_subtitle: "Fragen zu Touren, Produkten oder Partnerschaften? Wir helfen gerne.",
+                contact_info: "Kontaktinformationen", contact_phone: "Telefon",
+                contact_whatsapp: "WhatsApp", contact_form_name: "Vollständiger Name",
+                contact_form_email: "E-Mail-Adresse", contact_form_subject: "Betreff",
+                contact_form_message: "Nachricht", contact_form_send: "Nachricht senden",
+                contact_subject_tour: "Tourenanfrage", contact_subject_product: "Produktfrage",
+                contact_subject_vendor: "Verkäufer werden", contact_subject_invest: "Investitionsmöglichkeit",
+                contact_subject_other: "Sonstiges", footer_explore: "Entdecken",
+                footer_company: "Unternehmen", footer_legal: "Rechtliches", footer_about: "Über uns",
+                footer_safety: "Sicherheit", footer_contact: "Kontakt", footer_press: "Presse",
+                footer_privacy: "Datenschutz", footer_terms: "Nutzungsbedingungen",
+                footer_cookies: "Cookie-Richtlinie", footer_rights: "Alle Rechte vorbehalten.",
+                cart_title: "Ihr Warenkorb", cart_empty: "Ihr Warenkorb ist leer",
+                cart_total: "Gesamt", cart_checkout: "Zur Kasse",
+                booking_title: "Buchen Sie Ihr Abenteuer", booking_tour: "Ausgewählte Tour",
+                booking_submit: "Buchungsanfrage senden", booking_success: "Vielen Dank! Wir melden uns innerhalb von 24 Stunden zur Bestätigung.",
+                vendor_form_title: "Afghanquest beitreten", invest_form_title: "Investoren-Präsentation anfordern",
+                label_name: "Vollständiger Name", label_email: "E-Mail", label_role: "Ich bin ein...", label_city: "Stadt / Provinz",
+                role_guide: "Reiseleiter", role_artisan: "Handwerker", role_both: "Beides",
+                label_work_email: "Geschäftliche E-Mail", label_company: "Unternehmen / Fonds",
+                submit: "Bewerbung einreichen", request_deck: "Präsentation anfordern"
+            },
+            fr: {
+                nav_tours: "Circuits", nav_marketplace: "Marché", nav_about: "À propos",
+                nav_vendors: "Devenir vendeur", nav_invest: "Investir", nav_contact: "Contact",
+                nav_explore: "Explorer", hero_badge: "Réservations ouvertes pour 2026",
+                hero_title: "La plateforme de voyage et d'artisanat de confiance reliant le monde à l'Afghanistan",
+                hero_subtitle: "Expéditions organisées à travers l'Hindou Kouch. Artisanat authentique expédié directement des artisans afghans à votre porte.",
+                hero_cta_tours: "Voir les circuits", hero_cta_market: "Visiter le marché",
+                about_badge: "À propos", about_title: "Créé avec un but, animé par la confiance",
+                about_text1: "Afghanquest est exploité par <strong>Coleez Commercial s.r.o</strong>, une entreprise basée à Prague dédiée au commerce éthique et aux échanges culturels.",
+                about_text2: "Nous croyons aux partenariats transparents, à une rémunération équitable pour les artisans et à des expériences authentiques qui honorent le patrimoine afghan.",
+                about_company: "Détails de l'entreprise", tours_title: "Expéditions organisées",
+                tours_subtitle: "Voyages en petit groupe menés par des guides locaux experts à travers les paysages les plus époustouflants d'Afghanistan.",
+                tours_view_all: "Voir tous les circuits", tour_from: "À partir de", tour_duration: "Durée",
+                tour_group: "Taille du groupe", tour_safety: "Sécurité", tour_book: "Réserver",
+                tour_details: "Découvrez la beauté authentique de l'Afghanistan avec nos guides locaux experts. Ce voyage soigneusement organisé comprend l'hébergement, les repas, le transport interne et une assistance 24h/24 et 7j/7 de notre équipe opérationnelle basée dans l'UE.",
+                region_central: "Afghanistan central", region_west: "Afghanistan occidental", region_wakhan: "Corridor du Wakhan",
+                market_title: "Le Marché", market_subtitle: "Artisanat authentique, directement des artisans afghans",
+                market_desc: "Chaque pièce est sourcée de manière éthique et expédiée de l'artisan à votre porte. 100% des revenus de l'artisanat reviennent au créateur et à sa communauté.",
+                market_filter_all: "Tous", market_filter_textiles: "Textiles",
+                market_filter_food: "Nourriture & Épices", market_filter_jewelry: "Bijoux",
+                prod_rug: "Tapis Baloutche noué à la main", prod_saffron: "Safran rouge pur, 5g",
+                prod_lapis: "Pendentif lapis-lazuli", prod_kilim: "Kilim en laine",
+                market_visit: "Visiter le marché", vendors_title: "Vous êtes guide ou artisan ? Rejoignez-nous.",
+                vendors_text: "Afghanquest est construit par et pour les Afghans. Que vous meniez des expéditions à travers l'Hindou Kouch ou que vous tissiez des kilims à Hérat, nous vous aiderons à trouver votre public.",
+                vendors_benefit1: "Paiements directs sur votre compte — pas d'intermédiaires",
+                vendors_benefit2: "Nous gérons le marketing UE, la logistique et le support client",
+                vendors_benefit3: "Gardez 85 à 100% de vos revenus", vendors_cta: "Devenir vendeur",
+                invest_badge: "Opportunité d'investissement", invest_title: "Investissez dans la renaissance du tourisme et de l'artisanat afghans",
+                invest_text: "Afghanquest.eu est le premier marketplace basé en Europe associant des expéditions afghanes organisées à des produits directement issus des artisans.",
+                invest_target: "Objectif de levée", invest_vendors: "Vendeurs inscrits", invest_hq: "Siège & paiements UE",
+                invest_point1_title: "Marché inexploité", invest_point1_text: "Plateforme pionnière connectant les voyageurs européens avec des opérateurs et artisans afghans vérifiés.",
+                invest_point2_title: "Deux flux de revenus", invest_point2_text: "Commission sur les réservations de circuits plus commission sur les commandes du marché expédiées dans le monde entier.",
+                invest_point3_title: "Impact mesurable", invest_point3_text: "Chaque euro est traçable jusqu'à un guide, une famille ou un atelier d'artisan sur le terrain.",
+                invest_cta: "Demander la présentation investisseurs", contact_title: "Contactez-nous",
+                contact_subtitle: "Questions sur les circuits, produits ou partenariats ? Nous sommes là pour vous aider.",
+                contact_info: "Informations de contact", contact_phone: "Téléphone",
+                contact_whatsapp: "WhatsApp", contact_form_name: "Nom complet",
+                contact_form_email: "Adresse e-mail", contact_form_subject: "Sujet",
+                contact_form_message: "Message", contact_form_send: "Envoyer le message",
+                contact_subject_tour: "Demande de circuit", contact_subject_product: "Question sur un produit",
+                contact_subject_vendor: "Devenir vendeur", contact_subject_invest: "Opportunité d'investissement",
+                contact_subject_other: "Autre", footer_explore: "Explorer",
+                footer_company: "Entreprise", footer_legal: "Mentions légales", footer_about: "À propos",
+                footer_safety: "Sécurité", footer_contact: "Contact", footer_press: "Presse",
+                footer_privacy: "Politique de confidentialité", footer_terms: "Conditions d'utilisation",
+                footer_cookies: "Politique des cookies", footer_rights: "Tous droits réservés.",
+                cart_title: "Votre Panier", cart_empty: "Votre panier est vide",
+                cart_total: "Total", cart_checkout: "Paiement",
+                booking_title: "Réservez votre aventure", booking_tour: "Circuit sélectionné",
+                booking_submit: "Soumettre la demande de réservation", booking_success: "Merci ! Nous vous contacterons dans les 24 heures pour confirmer votre réservation.",
+                vendor_form_title: "Rejoindre Afghanquest", invest_form_title: "Demander la présentation investisseurs",
+                label_name: "Nom complet", label_email: "E-mail", label_role: "Je suis un...", label_city: "Ville / Province",
+                role_guide: "Guide touristique", role_artisan: "Artisan", role_both: "Les deux",
+                label_work_email: "E-mail professionnel", label_company: "Société / Fonds",
+                submit: "Envoyer la candidature", request_deck: "Demander la présentation"
+            },
+            es: {
+                nav_tours: "Tours", nav_marketplace: "Mercado", nav_about: "Nosotros",
+                nav_vendors: "Conviértete en vendedor", nav_invest: "Invertir", nav_contact: "Contacto",
+                nav_explore: "Explorar", hero_badge: "Reservas abiertas para 2026",
+                hero_title: "La plataforma de viajes y artesanía de confianza que conecta el mundo con Afganistán",
+                hero_subtitle: "Expediciones seleccionadas a través del Hindu Kush. Artesanía auténtica enviada directamente de artesanos afganos a tu puerta.",
+                hero_cta_tours: "Ver tours", hero_cta_market: "Visitar mercado",
+                about_badge: "Nosotros", about_title: "Creado con propósito, impulsado por confianza",
+                about_text1: "Afghanquest es operado por <strong>Coleez Commercial s.r.o</strong>, una empresa con sede en Praga dedicada al comercio ético y el intercambio cultural.",
+                about_text2: "Creemos en asociaciones transparentes, compensación justa para artesanos y experiencias auténticas que honran el patrimonio afgano.",
+                about_company: "Detalles de la empresa", tours_title: "Expediciones seleccionadas",
+                tours_subtitle: "Viajes en grupos pequeños liderados por guías locales expertos a través de los paisajes más impresionantes de Afganistán.",
+                tours_view_all: "Ver todos los tours", tour_from: "Desde", tour_duration: "Duración",
+                tour_group: "Tamaño del grupo", tour_safety: "Seguridad", tour_book: "Reservar",
+                tour_details: "Experimenta la belleza auténtica de Afganistán con nuestros expertos guías locales. Este viaje cuidadosamente seleccionado incluye alojamiento, comidas, transporte interno y soporte 24/7 de nuestro equipo de operaciones con sede en la UE.",
+                region_central: "Afganistán central", region_west: "Afganistán occidental", region_wakhan: "Corredor de Wakhan",
+                market_title: "El Mercado", market_subtitle: "Artesanía auténtica, directamente de artesanos afganos",
+                market_desc: "Cada pieza se obtiene de forma ética y se envía desde el artesano hasta tu puerta. El 100% de los ingresos de la artesanía vuelve al creador y su comunidad.",
+                market_filter_all: "Todos", market_filter_textiles: "Textiles",
+                market_filter_food: "Comida y Especias", market_filter_jewelry: "Joyería",
+                prod_rug: "Alfombra Belouch anudada a mano", prod_saffron: "Azafrán rojo puro, 5g",
+                prod_lapis: "Colgante de lapislázuli", prod_kilim: "Kilim de lana",
+                market_visit: "Visitar el mercado", vendors_title: "¿Eres guía o artesano? Únete a nosotros.",
+                vendors_text: "Afghanquest está construido por y para afganos. Ya sea que lideres expediciones por el Hindu Kush o tejas kilims en Herat, te ayudaremos a encontrar tu audiencia.",
+                vendors_benefit1: "Pagos directos a tu cuenta — sin intermediarios",
+                vendors_benefit2: "Manejamos marketing UE, logística y soporte al cliente",
+                vendors_benefit3: "Quédate con el 85-100% de tus ingresos", vendors_cta: "Conviértete en vendedor",
+                invest_badge: "Oportunidad de inversión", invest_title: "Invierte en el renacimiento del turismo y la artesanía afganos",
+                invest_text: "Afghanquest.eu es el primer marketplace europeo que empareja expediciones afganas seleccionadas con productos directamente de artesanos.",
+                invest_target: "Objetivo de la ronda", invest_vendors: "Vendedores a bordo", invest_hq: "Sede y pagos en la UE",
+                invest_point1_title: "Mercado sin explotar", invest_point1_text: "Plataforma pionera que conecta viajeros de la UE con operadores y artesanos afganos verificados.",
+                invest_point2_title: "Dos fuentes de ingresos", invest_point2_text: "Comisión por reservas de tours más margen en pedidos del mercado enviados mundialmente.",
+                invest_point3_title: "Impacto medible", invest_point3_text: "Cada euro es rastreable hasta un guía, una familia o un taller artesanal en el terreno.",
+                invest_cta: "Solicitar el dossier para inversores", contact_title: "Contáctanos",
+                contact_subtitle: "¿Preguntas sobre tours, productos o asociaciones? Estamos aquí para ayudar.",
+                contact_info: "Información de contacto", contact_phone: "Teléfono",
+                contact_whatsapp: "WhatsApp", contact_form_name: "Nombre completo",
+                contact_form_email: "Correo electrónico", contact_form_subject: "Asunto",
+                contact_form_message: "Mensaje", contact_form_send: "Enviar mensaje",
+                contact_subject_tour: "Consulta de tour", contact_subject_product: "Pregunta de producto",
+                contact_subject_vendor: "Ser vendedor", contact_subject_invest: "Oportunidad de inversión",
+                contact_subject_other: "Otro", footer_explore: "Explorar",
+                footer_company: "Empresa", footer_legal: "Legal", footer_about: "Nosotros",
+                footer_safety: "Seguridad", footer_contact: "Contacto", footer_press: "Prensa",
+                footer_privacy: "Política de privacidad", footer_terms: "Términos de servicio",
+                footer_cookies: "Política de cookies", footer_rights: "Todos los derechos reservados.",
+                cart_title: "Tu Carrito", cart_empty: "Tu carrito está vacío",
+                cart_total: "Total", cart_checkout: "Pagar",
+                booking_title: "Reserva tu aventura", booking_tour: "Tour seleccionado",
+                booking_submit: "Enviar solicitud de reserva", booking_success: "¡Gracias! Te contactaremos en 24 horas para confirmar tu reserva.",
+                vendor_form_title: "Unirse a Afghanquest", invest_form_title: "Solicitar el dossier para inversores",
+                label_name: "Nombre completo", label_email: "Correo electrónico", label_role: "Soy un...", label_city: "Ciudad / Provincia",
+                role_guide: "Guía turístico", role_artisan: "Artesano", role_both: "Ambos",
+                label_work_email: "Correo de trabajo", label_company: "Empresa / Fondo",
+                submit: "Enviar solicitud", request_deck: "Solicitar dossier"
+            },
+            ar: {
+                nav_tours: "الجولات", nav_marketplace: "السوق", nav_about: "عنا",
+                nav_vendors: "كن بائعاً", nav_invest: "استثمر", nav_contact: "اتصل بنا",
+                nav_explore: "استكشف", hero_badge: "الحجز الآن لموسم 2026",
+                hero_title: "منصة السفر والحرف اليدوية الموثوقة التي تربط العالم بأفغانستان",
+                hero_subtitle: "رحلات منظمة عبر جبال هندوكوش. حرف يدوية أصيلة تشحن مباشرة من الحرفيين الأفغان إلى باب منزلك.",
+                hero_cta_tours: "استكشف الجولات", hero_cta_market: "زيارة السوق",
+                about_badge: "عنا", about_title: "صُنع بغرض، يُدفع بالثقة",
+                about_text1: "تُدار Afghanquest بواسطة <strong>Coleez Commercial s.r.o</strong>، وهي شركة مقرها براغ مكرسة للتجارة الأخلاقية والتبادل الثقافي.",
+                about_text2: "نؤمن بالشراكات الشفافة، والتعويض العادل للحرفيين، والتجارب الأصيلة التي تكرم التراث الأفغاني.",
+                about_company: "تفاصيل الشركة", tours_title: "رحلات منظمة",
+                tours_subtitle: "رحلات جماعية صغيرة بقيادة مرشدين محليين خبراء عبر أجمل مناظر أفغانستان.",
+                tours_view_all: "عرض جميع الجولات", tour_from: "من", tour_duration: "المدة",
+                tour_group: "حجم المجموعة", tour_safety: "الأمان", tour_book: "احجز الآن",
+                tour_details: "جمال أفغانستان الأصيل مع مرشدينا المحليين الخبراء. تشمل هذه الرحلة المنظمة بعناية الإقامة والوجبات والنقل الداخلي ودعم على مدار الساعة من فريق العمليات لدينا الموجود في الاتحاد الأوروبي.",
+                region_central: "وسط أفغانستان", region_west: "غرب أفغانستان", region_wakhan: "ممر واخان",
+                market_title: "السوق", market_subtitle: "حرف يدوية أصيلة، مباشرة من الحرفيين الأفغان",
+                market_desc: "كل قطعة يتم sourcingها بأخلاقيات وشحنها من الحرفي إلى باب منزلك. 100% من إيرادات الحرف يعود إلى الصانع ومجتمعه.",
+                market_filter_all: "الكل", market_filter_textiles: "منسوجات",
+                market_filter_food: "طعام وبهارات", market_filter_jewelry: "مجوهرات",
+                prod_rug: "سجادة بلوشي معقودة يدوياً", prod_saffron: "زعفران أحمر نقي، 5 جرام",
+                prod_lapis: "قلادة لازورد", prod_kilim: "عداء كيليم صوفي",
+                market_visit: "زيارة السوق", vendors_title: "هل أنت مرشد أو حرفي؟ انضم إلينا.",
+                vendors_text: "تم بناء Afghanquest بواسطة ومن أجل الأفغان. سواء كنت تقود بعثات عبر هندو كوش أو تنسج الكيليم في هيرات، سنساعدك في إيجاد جمهورك.",
+                vendors_benefit1: "مدفوعات مباشرة إلى حسابك — لا وسطاء",
+                vendors_benefit2: "نتعامل مع التسويق والخدمات اللوجستية ودعم العملاء في الاتحاد الأوروبي",
+                vendors_benefit3: "احتفظ بـ 85-100% من إيراداتك", vendors_cta: "كن بائعاً",
+                invest_badge: "فرصة استثمارية", invest_title: "استثمر في ولادة السياحة والحرف الأفغانية من جديد",
+                invest_text: "Afghanquest.eu هو أول سوق أوروبي يجمع بين الرحلات الأفغانية المنظمة والسلع المباشرة من الحرفيين.",
+                invest_target: "هدف الجولة", invest_vendors: "البائعون المسجلون", invest_hq: "المقر والمدفوعات في الاتحاد الأوروبي",
+                invest_point1_title: "سوق غير مستغل", invest_point1_text: "منصة رائدة تربط المسافرين الأوروبيين بمشغلي و حرفيين أفغان معتمدين.",
+                invest_point2_title: "مصدران للدخل", invest_point2_text: "عمولة على حجوزات الجولات بالإضافة إلى هامش على طلبات السوق التي يتم شحنها حول العالم.",
+                invest_point3_title: "تأثير يمكن قياسه", invest_point3_text: "كل يورو قابل للتتبع إلى مرشد أو أسرة أو ورشة حرفي على الأرض.",
+                invest_cta: "اطلب عرض المستثمرين", contact_title: "تواصل معنا",
+                contact_subtitle: "أسئلة حول الجولات أو المنتجات أو الشراكات؟ نحن هنا للمساعدة.",
+                contact_info: "معلومات الاتصال", contact_phone: "الهاتف",
+                contact_whatsapp: "واتساب", contact_form_name: "الاسم الكامل",
+                contact_form_email: "البريد الإلكتروني", contact_form_subject: "الموضوع",
+                contact_form_message: "الرسالة", contact_form_send: "إرسال الرسالة",
+                contact_subject_tour: "استفسار عن جولة", contact_subject_product: "سؤال عن منتج",
+                contact_subject_vendor: "كن بائعاً", contact_subject_invest: "فرصة استثمارية",
+                contact_subject_other: "أخرى", footer_explore: "استكشف",
+                footer_company: "الشركة", footer_legal: "قانوني", footer_about: "عنا",
+                footer_safety: "السلامة", footer_contact: "اتصل بنا", footer_press: "صحافة",
+                footer_privacy: "سياسة الخصوصية", footer_terms: "شروط الخدمة",
+                footer_cookies: "سياسة ملفات تعريف الارتباط", footer_rights: "جميع الحقوق محفوظة.",
+                cart_title: "سلة التسوق", cart_empty: "سلة التسوق فارغة",
+                cart_total: "المجموع", cart_checkout: "الدفع",
+                booking_title: "احجز مغامرتك", booking_tour: "الجولة المختارة",
+                booking_submit: "إرسال طلب الحجز", booking_success: "شكرًا! سنتصل بك خلال 24 ساعة لتأكيد حجزك.",
+                vendor_form_title: "انضم إلى Afghanquest", invest_form_title: "اطلب عرض المستثمرين",
+                label_name: "الاسم الكامل", label_email: "البريد الإلكتروني", label_role: "أنا...", label_city: "المدينة / الولاية",
+                role_guide: "مرشد سياحي", role_artisan: "حرفي", role_both: "كلاهما",
+                label_work_email: "البريد الإلكتروني العمل", label_company: "الشركة / الصندوق",
+                submit: "إرسال الطلب", request_deck: "اطلب العرض"
+            },
+            prs: {
+                nav_tours: "سفرها", nav_marketplace: "بازار", nav_about: "درباره ما",
+                nav_vendors: "فروشنده شوید", nav_invest: "سرمایه گذاری", nav_contact: "تماس",
+                nav_explore: "کشف کنید", hero_badge: "رزرو برای فصل ۲۰۲۶ باز است",
+                hero_title: "پلتفرم معتبر سفر و بازارچه که جهان را با افغانستان پیوند می‌دهد",
+                hero_subtitle: "سفرهای curated از طریق هندوکش. صنایع دستی اصیل مستقیماً از صنعتگران افغان به درب خانه شما.",
+                hero_cta_tours: "سفرها را ببینید", hero_cta_market: "بازار را ببینید",
+                about_badge: "درباره ما", about_title: "ساخته شده با هدف، هدایت شده با اعتماد",
+                about_text1: "Afghanquest توسط <strong>Coleez Commercial s.r.o</strong> اداره می‌شود، یک شرکت مستقر در پراگ که به تجارت اخلاقی و تبادل فرهنگی اختصاص دارد.",
+                about_text2: "ما به مشارکت‌های شفاف، جبران منصفانه برای صنعتگران و تجربیات اصیل که میراث افغانی را گرامی می‌دارد، باور داریم.",
+                about_company: "جزئیات شرکت", tours_title: "سفرهای curated",
+                tours_subtitle: "سفرهای گروه کوچک هدایت شده توسط راهنمایان محلی متخصص از طریق زیباترین مناظر افغانستان.",
+                tours_view_all: "مشاهده همه سفرها", tour_from: "از", tour_duration: "مدت",
+                tour_group: "اندازه گروه", tour_safety: "ایمنی", tour_book: "رزرو کنید",
+                tour_details: "با راهنمایان محلی متخصص ما از زیبایی اصیل افغانستان لذت ببرید. این سفر دقیقاً برنامه‌ریزی شده شامل اقامت، وعده‌های غذایی، حمل و نقل داخلی و پشتیبانی ۲۴/۷ از تیم عملیاتی مستقر در اتحادیه اروپا است.",
+                region_central: "افغانستان مرکزی", region_west: "افغانستان غربی", region_wakhan: "دالان واخان",
+                market_title: "بازارچه", market_subtitle: "صنایع دستی اصیل، مستقیماً از صنعتگران افغان",
+                market_desc: "هر قطعه به صورت اخلاقی تهیه شده و از صنعتگر به درب منزل شما ارسال می‌شود. ۱۰۰٪ درآمد صنایع دستی به سازنده و جامعه او بازمی‌گردد.",
+                market_filter_all: "همه", market_filter_textiles: "منسوجات",
+                market_filter_food: "غذا و ادویه", market_filter_jewelry: "جواهرات",
+                prod_rug: "قالی دست‌باف بلوچی", prod_saffron: "زعفران سرخ خالص، ۵ گرم",
+                prod_lapis: "آویز لاجورد", prod_kilim: "گلیم پشمی",
+                market_visit: "بازدید از بازارچه", vendors_title: "آیا راهنما یا هنرمند هستید؟ به ما بپیوندید.",
+                vendors_text: "Afghanquest توسط و برای افغان‌ها ساخته شده است. چه از هندوکش عبور کنید و چه در هرات کیلم ببافید، ما به شما کمک می‌کنیم مخاطبان خود را پیدا کنید.",
+                vendors_benefit1: "پرداخت مستقیم به حساب شما - بدون واسطه",
+                vendors_benefit2: "ما بازاریابی اتحادیه اروپا، لجستیک و پشتیبانی مشتری را مدیریت می‌کنیم",
+                vendors_benefit3: "۸۵ تا ۱۰۰٪ درآمد خود را حفظ کنید", vendors_cta: "فروشنده شوید",
+                invest_badge: "فرصت سرمایه‌گذاری", invest_title: "در تولد دوباره گردشگری و صنایع دستی افغانستان سرمایه‌گذاری کنید",
+                invest_text: "Afghanquest.eu اولین بازارچه اروپایی است که سفرهای گزینش‌شده افغانستانی را با کالاهای مستقیم هنرمندان جفت می‌کند.",
+                invest_target: "هدف دور", invest_vendors: "فروشندگان ثبت‌شده", invest_hq: "دفتر مرکزی و پرداخت‌ها",
+                invest_point1_title: "بازار دست‌نخورده", invest_point1_text: "پلتفرم پیشگام که مسافران اتحادیه اروپا را با اپراتورها و هنرمندان تأییدشده افغانستانی مرتبط می‌کند.",
+                invest_point2_title: "دو جریان درآمدی", invest_point2_text: "کمیسیون رزرو تورها به علاوه نرخ بازار سفارشات ارسالی به سراسر جهان.",
+                invest_point3_title: "تأثیر قابل اندازه‌گیری", invest_point3_text: "هر یورو قابل ردیابی به یک راهنما، خانواده یا کارگاه هنرمند در زمین است.",
+                invest_cta: "درخواست پرونده سرمایه‌گذار", contact_title: "با ما تماس بگیرید",
+                contact_subtitle: "سؤالی درباره سفرها، محصولات یا مشارکت‌ها دارید؟ ما اینجا هستیم برای کمک.",
+                contact_info: "اطلاعات تماس", contact_phone: "تلفن",
+                contact_whatsapp: "واتس‌اپ", contact_form_name: "نام کامل",
+                contact_form_email: "آدرس ایمیل", contact_form_subject: "موضوع",
+                contact_form_message: "پیام", contact_form_send: "ارسال پیام",
+                contact_subject_tour: "پرسش درباره سفر", contact_subject_product: "سؤال درباره محصول",
+                contact_subject_vendor: "فروشنده شوید", contact_subject_invest: "فرصت سرمایه‌گذاری",
+                contact_subject_other: "سایر", footer_explore: "کشف کنید",
+                footer_company: "شرکت", footer_legal: "قانونی", footer_about: "درباره ما",
+                footer_safety: "ایمنی", footer_contact: "تماس", footer_press: "مطبوعات",
+                footer_privacy: "سیاست حریم خصوصی", footer_terms: "شرایط خدمات",
+                footer_cookies: "سیاست کوکی‌ها", footer_rights: "تمامی حقوق محفوظ است.",
+                cart_title: "سبد خرید", cart_empty: "سبد خرید شما خالی است",
+                cart_total: "مجموع", cart_checkout: "پرداخت",
+                booking_title: "ماجراجویی خود را رزرو کنید", booking_tour: "سفر انتخابی",
+                booking_submit: "ارسال درخواست رزرو", booking_success: "متشکریم! ظرف ۲۴ ساعت برای تأیید رزرو با شما تماس خواهیم گرفت.",
+                vendor_form_title: "به Afghanquest بپیوندید", invest_form_title: "درخواست پرونده سرمایه‌گذار",
+                label_name: "نام کامل", label_email: "ایمیل", label_role: "من یک...", label_city: "شهر / ولایت",
+                role_guide: "راهنمای تور", role_artisan: "هنرمند / صنعتگر", role_both: "هر دو",
+                label_work_email: "ایمیل کاری", label_company: "شرکت / صندوق",
+                submit: "ارسال درخواست", request_deck: "درخواست پرونده"
+            },
+            ps: {
+                nav_tours: "لارې", nav_marketplace: "بازار", nav_about: "زموږ په اړه",
+                nav_vendors: "پلورونکی شئ", nav_invest: "پانګونه", nav_contact: "اړیکه",
+                nav_explore: "کشف کړئ", hero_badge: "د ۲۰۲۶ فصل لپاره ریزرو پرانیستل شوې",
+                hero_title: "د سفر او لاسي صنایعو باوري پلیټفارم چې نړۍ له افغانستان سره نښلوي",
+                hero_subtitle: "د هندوکش له لارې انتخابي سفرونه. اصلي لاسي صنایع مستقیماً د افغان صنعتګرو څخه ستاسو کور ته.",
+                hero_cta_tours: "لارې وګورئ", hero_cta_market: "بازار ته لاړ شئ",
+                about_badge: "زموږ په اړه", about_title: "د هدف سره جوړ شوی، د باور سره چلول کیږي",
+                about_text1: "Afghanquest د <strong>Coleez Commercial s.r.o</strong> لخوا چلول کیږي، یوه شرکت چې په پراګ کې موقعیت لري او د اخلاقي تجارت او فرهنګي تبادله ته ځانګړی شوی.",
+                about_text2: "موږ په شفافو شراکتونو، د صنعتګرو لپاره منصفانه جبران، او اصلي تجربو چې د افغان میراث درناوی کوي، باور لرو.",
+                about_company: "د شرکت تفصیلات", tours_title: "انتخابي سفرونه",
+                tours_subtitle: "په کوچنیو ډلو کې سفرونه چې د تجربه لرونکو محلي لارښودانو لخوا د افغانستان تر ټولو حیرانونکو مناظرو له لارې رهبري کیږي.",
+                tours_view_all: "ټولې لارې وګورئ", tour_from: "له", tour_duration: "موده",
+                tour_group: "د ډلې اندازه", tour_safety: "امنیت", tour_book: "اوس ریزرو کړئ",
+                tour_details: "د خپلو ماهر ځایي لارښودانو سره د افغانستان اصلي ښکلا تجربه کړئ. دا په دقت سره غوره شوی سفر د اقامت، خواړه، دننه حمل او نقل او زموږ د EU پر بنسټ د عملیاتي ټیم څخه ۲۴/۷ ملاتړ شامل دی.",
+                region_central: "منځنۍ افغانستان", region_west: "لویدیځ افغانستان", region_wakhan: "د واخان دهلیز",
+                market_title: "بازار", market_subtitle: "اصلي لاسي صنایع، مستقیماً د افغان صنعتګرو څخه",
+                market_desc: "هر ټوټه په اخلاقي ډول ترلاسه کیږي او د صنعتګر څخه ستاسو کور ته لیږل کیږي. ۱۰۰٪ عاید جوړونکي او د هغه ټولنې ته بیرته ځي.",
+                market_filter_all: "ټول", market_filter_textiles: "نساجي",
+                market_filter_food: "خواړه او مصالحه", market_filter_jewelry: "زیورات",
+                prod_rug: "د بلوچ لاسي بافته قالین", prod_saffron: "سور زعفران، ۵ ګرامه",
+                prod_lapis: "د لاجورد غاړه بند", prod_kilim: "د پشم کلیم",
+                market_visit: "بازار ته لاړ شئ", vendors_title: "آیا تاسو لارښود یا صنعتګر یاست؟ زموږ سره یوځای شئ.",
+                vendors_text: "Afghanquest د افغانانو لخوا او د افغانانو لپاره جوړ شوی. که تاسو د هندوکش له لارې سفرونه رهبري کوئ یا په هرات کې kilim نسج کوئ، موږ به تاسو سره ستاسو د اوریدونکو موندلو کې مرسته وکړو.",
+                vendors_benefit1: "مستقیمې پیسې ستاسو حساب ته — بدون واسطه",
+                vendors_benefit2: "موږ د EU مارکیټینګ، لاجستیک او د پیرودونکي ملاتړ سمبالوو",
+                vendors_benefit3: "خپل ۸۵-۱۰۰٪ عاید وساتئ", vendors_cta: "پلورونکی شئ",
+                invest_badge: "د پانګونې فرصت", invest_title: "د افغانستان په ګرځندوی او لاسي صنایعو کې پانګونه وکړئ",
+                invest_text: "Afghanquest.eu لومړنی اروپایی بازار دی چې انتخابي افغان سفرونه د صنعتګرو څخه مستقیم محصولاتو سره یوځای کوي.",
+                invest_target: "د دورې هدف", invest_vendors: "ثبت شوي پلورونکي", invest_hq: "هدایت او پیسې",
+                invest_point1_title: "نه کشف شوی بازار", invest_point1_text: "مخکښ پلیټفارم چې د EU مسافرین د تایید شویو افغان آپریټرانو او صنعتګرو سره نښلوي.",
+                invest_point2_title: "د عاید دوه سرچینې", invest_point2_text: "د سفرونو د ریزرو څخه کمیسیون په نړیواله کچه د بازار د 주문و څخه فیس سره.",
+                invest_point3_title: "اندازه کیدونکی اغیز", invest_point3_text: "هر یورو یو لارښود، کورنۍ، یا د صنعتګر کارګاه ته تعقیبیدلی شي.",
+                invest_cta: "د پانګوال فایل غوښتنه وکړئ", contact_title: "موږ سره اړیکه ونیسئ",
+                contact_subtitle: "د سفرونو، محصولاتو، یا شراکتونو په اړه پوښتنې؟ موږ دلته یو د مرستې لپاره.",
+                contact_info: "د اړیکې معلومات", contact_phone: "تلیفون",
+                contact_whatsapp: "واټس اپ", contact_form_name: "بشپړ نوم",
+                contact_form_email: "د بریښنالیک پته", contact_form_subject: "موضوع",
+                contact_form_message: "پیغام", contact_form_send: "پیغام واستوئ",
+                contact_subject_tour: "د سفر پوښتنه", contact_subject_product: "د محصول پوښتنه",
+                contact_subject_vendor: "پلورونکی شئ", contact_subject_invest: "د پانګونې فرصت",
+                contact_subject_other: "نور", footer_explore: "کشف کړئ",
+                footer_company: "شرکت", footer_legal: "قانوني", footer_about: "زموږ په اړه",
+                footer_safety: "خوندیتوب", footer_contact: "اړیکه", footer_press: "مطبوعات",
+                footer_privacy: "د محرمیت تګلاره", footer_terms: "د خدماتو شرایط",
+                footer_cookies: "د کوکي تګلاره", footer_rights: "ټول حقوق خوندي دي.",
+                cart_title: "کټۍ", cart_empty: "ستاسو کټۍ تشه ده",
+                cart_total: "ول", cart_checkout: "پیسه ورکول",
+                booking_title: "خپله سفر ریزرو کړئ", booking_tour: "انتخاب شوی سفر",
+                booking_submit: "د ریزرو غوښتنه واستوئ", booking_success: "مننه! موږ به ستاسو د ریزرو د تأیید لپاره په ۲۴ ساعتونو کې ستاسو سره اړیکه ونیسو.",
+                vendor_form_title: "Afghanquest سره یوځای شئ", invest_form_title: "د پانګوال فایل غوښتنه وکړئ",
+                label_name: "بشپړ نوم", label_email: "ایمیل", label_role: "زما یو...", label_city: "ښار / ولایت",
+                role_guide: "د سفر لارښود", role_artisan: "هنرمند / صنعتګر", role_both: "دواړه",
+                label_work_email: "د کار ایمیل", label_company: "شرکت / صندوق",
+                submit: "درخواست وسپارئ", request_deck: "پرزینټیشن وغواړئ"
+            }
+        };
+
+        const rtlLangs = ['ar', 'prs', 'ps'];
+        let currentLang = localStorage.getItem('aq_lang') || 'en';
+
+        function initLanguage() {
+            if (translations[currentLang]) {
+                updatePageContent(currentLang);
+                document.getElementById('current-lang').textContent = currentLang.toUpperCase();
+                if (rtlLangs.includes(currentLang)) {
+                    document.documentElement.dir = 'rtl';
+                    document.documentElement.lang = currentLang === 'prs' ? 'fa' : currentLang;
+                } else {
+                    document.documentElement.dir = 'ltr';
+                    document.documentElement.lang = currentLang;
+                }
+            }
+        }
+
+        function setLanguage(lang) {
+            if (!translations[lang]) return;
+            currentLang = lang;
+            localStorage.setItem('aq_lang', lang);
+            updatePageContent(lang);
+            document.getElementById('current-lang').textContent = lang.toUpperCase();
+            if (rtlLangs.includes(lang)) {
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = lang === 'prs' ? 'fa' : lang;
+            } else {
+                document.documentElement.dir = 'ltr';
+                document.documentElement.lang = lang;
+            }
+        }
+
+        function updatePageContent(lang) {
+            const t = translations[lang];
+            if (!t) return;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    if (['INPUT','TEXTAREA'].includes(el.tagName)) el.placeholder = t[key];
+                    else if (el.tagName === 'IMG') el.alt = t[key];
+                    else el.innerHTML = t[key];
+                }
+            });
+            // Update legal links based on language
+            const legalLinks = {
+                'footer_privacy': lang === 'cs' ? '/privacy' : '/privacy-en',
+                'footer_terms': lang === 'cs' ? '/terms' : '/terms-en',
+                'footer_cookies': lang === 'cs' ? '/cookies' : '/cookies-en'
+            };
+            document.querySelectorAll('a[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (legalLinks[key]) {
+                    el.setAttribute('href', legalLinks[key]);
+                }
+            });
+        }
+
+        // Cart
+        let cart = JSON.parse(localStorage.getItem('aq_cart')) || [];
+
+        function addToCart(name, price, artisan) {
+            cart.push({ name, price, artisan });
+            localStorage.setItem('aq_cart', JSON.stringify(cart));
+            updateCartUI();
+            toggleCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('aq_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            if (cart.length > 0) {
+                countEl.textContent = cart.length;
+                countEl.classList.remove('hidden');
+            } else {
+                countEl.classList.add('hidden');
+            }
+
+            if (cart.length === 0) {
+                const emptyText = translations[currentLang]?.cart_empty || 'Your bag is empty';
+                itemsEl.innerHTML = `<p class="text-gray-500 text-center py-8">${emptyText}</p>`;
+                totalEl.textContent = '€0';
+                return;
+            }
+
+            let total = 0;
+            itemsEl.innerHTML = cart.map((item, i) => {
+                total += item.price;
+                return `
+                    <div class="flex justify-between items-start p-4 bg-sand-50 rounded-xl">
+                        <div>
+                            <h4 class="font-bold text-afghan-night">${item.name}</h4>
+                            <p class="text-sm text-gray-500">${item.artisan}</p>
+                            <p class="text-afghan-teal font-bold mt-1">€${item.price}</p>
+                        </div>
+                        <button onclick="removeFromCart(${i})" class="text-gray-400 hover:text-afghan-clay transition-colors" aria-label="Remove item">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            totalEl.textContent = '€' + total;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('active');
+            document.body.style.overflow = modal.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Filter
+        function filterProducts(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            const products = document.querySelectorAll('.product-card');
+
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-afghan-night', 'text-white');
+                    btn.classList.remove('text-afghan-night');
+                } else {
+                    btn.classList.remove('bg-afghan-night', 'text-white');
+                    btn.classList.add('text-afghan-night');
+                }
+            });
+
+            products.forEach(product => {
+                if (category === 'all' || product.dataset.category === category) {
+                    product.style.display = 'block';
+                    setTimeout(() => product.style.opacity = '1', 10);
+                } else {
+                    product.style.opacity = '0';
+                    setTimeout(() => product.style.display = 'none', 300);
+                }
+            });
+        }
+
+        // Tours
+        const tourData = {
+            bamiyan: { title: 'Kabul Bazaars & Bamiyan', region: {en:'Central Afghanistan', cs:'Střední Afghánistán', de:'Zentralafghanistan', fr:'Afghanistan central', es:'Afganistán central', ar:'وسط أفغانستان', prs:'افغانستان مرکزی', ps:'منځنۍ افغانستان'}, price: '€1,180', duration: '6 days', rating: '4.9', img: 'https://kimi-web-img.moonshot.cn/img/whc.unesco.org/3290a7ba8489041b3359ed96e1a8cab0625caa4b.jpg' },
+            herat: { title: 'Herat Citadel & Mosques', region: {en:'Western Afghanistan', cs:'Západní Afghánistán', de:'Westafghanistan', fr:'Afghanistan occidental', es:'Afganistán occidental', ar:'غرب أفغانستان', prs:'افغانستان غربی', ps:'لویدیځ افغانستان'}, price: '€1,450', duration: '8 days', rating: '4.8', img: 'https://kimi-web-img.moonshot.cn/img/t3.ftcdn.net/8a4a3e80a26f8c4fbca577a9bf244f4d99ee5e32.jpg' },
+            pamir: { title: 'Wakhan & Pamir Trek', region: {en:'Wakhan Corridor', cs:'Wakžský koridor', de:'Wakhan-Korridor', fr:'Corridor du Wakhan', es:'Corredor de Wakhan', ar:'ممر واخان', prs:'دالان واخان', ps:'د واخان دهلیز'}, price: '€2,200', duration: '12 days', rating: '5.0', img: 'https://kimi-web-img.moonshot.cn/img/adventurepakistan.com/48e87ffcd5dafa70fb9f77b4b91cc02e21217ca6.jpg' }
+        };
+
+        function openTourModal(tour) {
+            const data = tourData[tour];
+            const region = data.region[currentLang] || data.region.en;
+            document.getElementById('tour-modal-title').textContent = data.title;
+            document.getElementById('tour-modal-region').textContent = region;
+            document.getElementById('tour-modal-price').textContent = data.price;
+            document.getElementById('tour-modal-duration').textContent = data.duration;
+            document.getElementById('tour-modal-rating').textContent = data.rating;
+            document.getElementById('tour-modal-img').src = data.img;
+            document.getElementById('tour-modal-img').alt = data.title;
+            document.getElementById('tour-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTourModal() {
+            document.getElementById('tour-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Booking
+        function openBookingModal(tourName) {
+            const tour = Object.values(tourData).find(t => t.title === tourName) || tourData.bamiyan;
+            document.getElementById('booking-tour-name').textContent = tour.title;
+            document.getElementById('booking-tour-price').textContent = tour.price;
+            document.getElementById('booking-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function submitBooking(e) {
+            e.preventDefault();
+            const msg = translations[currentLang]?.booking_success || 'Thank you! We will contact you within 24 hours to confirm your booking.';
+            alert(msg);
+            closeBookingModal();
+            e.target.reset();
+        }
+
+        // Press
+        function openPressModal() {
+            document.getElementById('press-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closePressModal() {
+            document.getElementById('press-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Vendor
+        function openVendorModal() {
+            document.getElementById('vendor-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeVendorModal() {
+            document.getElementById('vendor-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Invest
+        function openInvestModal() {
+            document.getElementById('invest-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeInvestModal() {
+            document.getElementById('invest-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Mobile
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('shadow-md');
+            else nav.classList.remove('shadow-md');
+        });
+
+        // Close modals
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            }
+        });
+
+        // Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.style.animationPlayState = 'running';
+            });
+        });
+        document.querySelectorAll('.fade-in').forEach((el) => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            initLanguage();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
